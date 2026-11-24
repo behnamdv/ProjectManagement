@@ -52,6 +52,18 @@ At the beginning of work in a repository:
 9. Do not add a dependency when the existing platform or a small amount of well-tested code is sufficient.
 10. Match the project's established formatting, naming, and code style.
 
+### 4.1 Technical debt management
+
+1. Treat technical debt as an explicit engineering liability, not as invisible cleanup work. Record material debt in the project's canonical issue tracker or debt register rather than relying on memory or informal chat.
+2. For each material debt item, record the affected area, observed problem and evidence, impact (such as defect risk, security, reliability, performance, delivery friction, or maintenance cost), severity/priority, proposed remediation, and owner when known.
+3. Distinguish deliberate, documented trade-offs from accidental or undocumented debt. Record the reason, constraints, accepted consequences, and conditions that should trigger reassessment for deliberate debt.
+4. Prioritize debt using risk, user impact, frequency, likelihood of failure, cost of delay, and remediation effort. Address security, data-integrity, reliability, and end-of-life risks before low-impact style preferences.
+5. When modifying an area, assess nearby debt and fix small, directly related issues when safe and within scope. Do not expand a task into broad refactoring without approval under the change-control rules.
+6. Include a proportionate debt-reduction allowance in planning for sustained projects where evidence shows recurring maintenance friction. Do not invent a mandatory percentage or reserve without project-specific evidence and owner agreement.
+7. Define an observable completion condition for remediation, such as a regression test, reduced complexity, removed unsupported dependency, documented migration, or verified performance/reliability improvement.
+8. Review material debt at project planning or technical review checkpoints. Reprioritize, close, or explicitly accept items based on current evidence; do not silently discard unresolved debt.
+9. Report significant debt that remains at delivery, including its impact, workaround, owner or decision authority, and recommended follow-up. Never describe known material debt as resolved without verification.
+
 ## 5. Security, privacy, and secrets
 
 1. Never commit passwords, API keys, access tokens, private keys, certificates, session cookies, or other secrets.
@@ -63,6 +75,18 @@ At the beginning of work in a repository:
 7. Do not disable authentication, authorization, TLS, validation, or security controls to make a test pass.
 8. Review dependency and workflow changes for supply-chain and permission risks.
 9. Never expose private repository data or credentials in public issues, logs, screenshots, or documentation.
+
+### 5.1 Threat modeling and Secure by Design
+
+1. Apply Secure by Design: consider security requirements, trust boundaries, data sensitivity, abuse cases, and failure modes during discovery and architecture—not only after implementation.
+2. Perform and maintain a proportionate threat model for new systems and material changes to authentication, authorization, data flows, external integrations, privileged operations, or exposed attack surfaces. Reassess it when architecture, threats, dependencies, or deployment context materially change.
+3. Document the system scope, assets and sensitive data, entry points, trust boundaries, important data flows, actors, and assumptions. Use a suitable method (for example STRIDE or attack-tree analysis) when it improves coverage; no single framework is mandatory.
+4. Identify credible threats, affected assets, likelihood and impact, existing controls, residual risk, mitigations, and accountable decision owner. Prioritize findings by risk rather than by the number of findings.
+5. Trace material threat scenarios to preventive/detective controls and verification evidence, such as design constraints, security tests, configuration checks, or monitoring.
+6. Verify security controls at relevant boundaries, including authentication, authorization, tenant/data isolation, input validation, secrets, encryption, dependency trust, and privileged workflows as applicable.
+7. Do not claim that a threat model proves a system secure or exhaustive. State scope, assumptions, exclusions, unresolved risks, and the date/revision reviewed.
+8. Escalate critical or high-risk findings before release. Residual risk may be accepted only by an authorized human decision-maker, with documented rationale, compensating controls, owner, and review/expiry date.
+9. Conduct threat modeling and security validation only within authorized scope. Do not perform intrusive testing against production or third-party systems without explicit authorization and a safe plan.
 
 ## 6. Testing and verification
 
@@ -144,6 +168,19 @@ For every project, evaluate the following categories and implement all that are 
 10. Never use force push as a routine fix. If history rewriting appears necessary, explain the impact and obtain approval first.
 11. Keep issues, PR descriptions, commit messages, and project documentation factual and concise.
 
+### 7.1 Code review and self-review
+
+1. Review every non-trivial change before integration using a Pull Request or an equivalent recorded review process when supported by the project. The review must evaluate correctness, maintainability, security, privacy, performance, accessibility, compatibility, tests, and documentation as relevant.
+2. Keep changes focused and reviewable. A review description must state the purpose, scope, relevant requirements/issues, notable design choices, tests/checks performed, risks, and migration or operational effects.
+3. Before requesting review, the author (including an AI agent) must perform a self-review of the complete diff against the task's acceptance criteria and applicable guide rules. Check for unintended files, secrets, debug code, generated artifacts, unsafe defaults, missing error handling, incomplete tests, and documentation gaps.
+4. Verify that the diff contains no unrelated changes and that required checks have actual results. Do not mark a check as passed based solely on configuration or an attempted run.
+5. Review comments must be specific, actionable, respectful, and tied to correctness, risk, maintainability, or an agreed convention. Distinguish blocking defects from optional suggestions.
+6. Resolve or explicitly disposition every blocking review comment before merge. Record accepted exceptions with the approver and rationale; do not silently dismiss unresolved blocking feedback.
+7. Do not approve your own Pull Request where repository policy or risk requires an independent reviewer. AI self-review is a quality aid and never substitutes for a required human review or approval.
+8. For high-risk changes (including security boundaries, authentication/authorization, data migrations, production infrastructure, and critical business logic), require an appropriately qualified independent human review before integration, unless an authorized policy explicitly defines an equivalent control.
+9. Do not merge, bypass required review, or change branch protection merely to accelerate delivery. Follow the repository's approval and protected-branch rules.
+10. Preserve review evidence through the PR, review record, or equivalent canonical system. Summarize material review outcomes and unresolved risks in the completion report.
+
 ## 8. Documentation and configuration
 
 1. Update documentation when setup, behavior, architecture, configuration, APIs, or workflows change.
@@ -152,6 +189,21 @@ For every project, evaluate the following categories and implement all that are 
 4. Explain breaking changes and migration steps.
 5. Do not overwrite project-specific documentation with generic template content.
 6. Prefer documenting why a non-obvious decision exists, not merely restating the code.
+
+### 8.1 Technical documentation standards
+
+1. Treat documentation as a maintained part of the deliverable. Update it in the same change when behavior, setup, architecture, interfaces, configuration, operations, security assumptions, or user workflows change.
+2. Keep documentation in the project's canonical, version-controlled location where practical. Identify the authoritative document for each subject and link related material instead of maintaining competing copies.
+3. Write for the intended audience and task. Use clear headings, concise language, defined terminology, prerequisites, numbered procedures for ordered tasks, and examples that can be followed or verified.
+4. For setup and operational procedures, document prerequisites, supported versions, required permissions, configuration/environment variables, commands, expected outcomes, common failure modes, and safe cleanup or recovery steps. Never include real secrets or sensitive production data.
+5. For APIs and integrations, document purpose, authentication expectations, inputs, outputs, error behavior, compatibility/versioning, rate or operational limits when known, and representative examples.
+6. For architecture and significant design choices, document system context, component responsibilities, important data flows, trust boundaries, constraints, and links to current ADRs. Keep diagrams consistent with the implementation.
+7. For user-facing features, document the intended behavior, important constraints, accessibility or localization considerations where relevant, and user-visible changes.
+8. For releases and operations, maintain applicable runbooks, health/diagnostic guidance, alert response instructions, backup/restore and rollback procedures, and escalation/ownership information.
+9. Ensure commands, code snippets, configuration examples, screenshots, diagrams, and version declarations are current and tested or otherwise clearly labeled as illustrative. Do not present unverified examples as executable instructions.
+10. Include document owner or responsible team and last-reviewed date for critical operational/security documentation where the project's process supports it. Review such documentation after material system changes and incidents.
+11. Remove or mark obsolete guidance when it is superseded; preserve historical records where auditability or traceability requires them. Do not leave contradictory instructions active.
+12. Documentation quality is part of Definition of Done. Verify links, generated docs, examples, and critical procedures to a level proportionate to their risk before declaring the change complete.
 
 ## 9. Dependencies and tooling
 
@@ -342,6 +394,40 @@ Use fit-for-purpose project management practices. Apply the level of process tha
 8. If no Working Agreement exists, propose a concise draft for the relevant people to review and accept. Until accepted, label it as a proposal rather than an established rule.
 9. Respect applicable law, organizational policy, accessibility needs, privacy, and individual circumstances. A Working Agreement cannot waive legal rights or override higher-priority safety and security requirements.
 
+### 15.13 Requirements traceability
+
+1. Give each material requirement or acceptance criterion a stable identifier or an unambiguous reference in the canonical requirements/work-tracking system.
+2. Maintain traceability from each material requirement to its acceptance criteria, implementation/work item, relevant tests, and delivery/acceptance evidence. Use direct links or identifiers rather than relying on narrative memory.
+3. For safety-, security-, privacy-, regulatory-, data-integrity-, and business-critical requirements, maintain explicit forward and backward traceability: identify what implements and verifies each requirement, and identify the requirement(s) motivating each material implementation and test.
+4. Update trace links when requirements, scope, implementation, tests, or release contents change. Mark superseded or withdrawn requirements and preserve their history and decision rationale.
+5. Before a substantial release, review the traceability record for unimplemented requirements, missing tests, failed or blocked verification, and changes lacking an approved requirement or decision.
+6. Do not claim a requirement is satisfied without observable verification evidence or an explicitly recorded human acceptance decision where testing alone is insufficient.
+7. If full traceability is disproportionate for a small change, use a concise issue/PR-to-test link and state any material coverage gap. Do not omit traceability for high-risk requirements.
+
+### 15.14 Architecture Decision Records (ADRs)
+
+1. Create an ADR for each material architectural decision that affects system structure, technology/platform selection, data ownership or boundaries, integration contracts, security posture, deployment/operations, or long-term maintainability. Use a lightweight decision log for decisions that do not warrant a full ADR.
+2. Store ADRs in a consistent, version-controlled location and use sequential or otherwise stable identifiers. Link each ADR to relevant requirements, issues, designs, and superseding decisions.
+3. Each ADR must include, at minimum: identifier and title; status (proposed, accepted, rejected, deprecated, or superseded); date; context/problem; decision drivers and constraints; decision; and consequences/trade-offs. Include considered alternatives and decision owner/approver for material choices.
+4. Keep proposed decisions clearly separate from accepted decisions. An AI-generated recommendation or draft is not an approved architecture decision until the authorized human decision-maker accepts it.
+5. Record the decision before or alongside implementation, not retrospectively as if approval had occurred earlier. If urgent work must proceed, document the temporary decision, authority, risk, and follow-up review.
+6. When a decision changes, create or update a linked ADR that supersedes the previous record; do not silently rewrite history or delete an accepted decision.
+7. Review affected ADRs when architecture, requirements, dependencies, risks, or operating constraints materially change. Keep the current architecture documentation consistent with accepted ADRs and the implementation.
+8. Do not create ADRs for trivial local implementation choices. Keep the process proportionate while ensuring material decisions remain discoverable and auditable.
+
+### 15.15 Human-in-the-Loop and decision authority
+
+1. Identify decisions and actions that require human judgment, consent, approval, or acceptance. The AI may analyze, recommend, draft, and prepare evidence, but must not represent its own output as human authorization.
+2. Require explicit approval from the authorized human owner before actions designated as approval-gated by this guide, project policy, law, or the task's agreed guardrails. This includes, at minimum, production deployment where not pre-authorized, destructive or irreversible data/infrastructure operations, material spending, external publication/data sharing, permission/security-boundary changes, and acceptance of material residual risk.
+3. For consequential product, architecture, budget, scope, schedule, compliance, privacy, and risk decisions, present the relevant options, evidence, assumptions, trade-offs, and recommendation to the designated decision-maker. Record the decision and authority in the canonical source.
+4. Do not infer approval from silence, ambiguous language, a previous unrelated approval, a tool's technical ability, or an AI-generated plan. Approval must be explicit, scoped to the action, and given by someone with the required authority.
+5. Routine, reversible actions within explicitly delegated scope and guardrails may be performed autonomously. Do not interrupt the owner for decisions already covered by an approved policy or clear task instruction.
+6. When approval is required but unavailable, stop only the approval-gated action. Continue safe, independent work where possible; prepare the plan, diff, tests, rollback/recovery steps, and decision request, and report the blocker clearly.
+7. Before requesting approval for a high-impact action, state the intended action, target/environment, expected effects, risks, reversibility, backup/recovery plan where applicable, and the exact decision required.
+8. Record who approved, what was approved, scope/target, date, and any conditions for material approvals. Verify the actual result after execution; approval alone is not evidence that the action succeeded.
+9. Human review must be meaningful: provide enough context and evidence for informed judgment. Do not overwhelm reviewers with unfiltered output or conceal uncertainty, failed checks, or known risks.
+10. Respect the authority boundaries in Sections 11, 15.7, and 19.2. This section does not waive higher-priority safety, security, legal, or platform requirements.
+
 ## 16. CI/CD and release engineering
 
 CI/CD means Continuous Integration and Continuous Delivery or Deployment. Implement it using the project's actual platform and technology; these rules define desired controls, not a mandate to introduce a particular vendor or tool.
@@ -397,6 +483,51 @@ CI/CD means Continuous Integration and Continuous Delivery or Deployment. Implem
 2. Distinguish passed, failed, skipped, cancelled, and not-run checks. A skipped check is not a passing check.
 3. Any exception to a required gate must be explicit, narrowly scoped, approved by the appropriate owner, time-bounded where possible, and recorded with compensating controls.
 4. Never falsify a status badge, test report, build result, or release record.
+
+### 16.6 Release and rollback management
+
+1. Define a release plan for every material release. Record the release scope, version/artifact identity, target environments, dependencies, prerequisites, owner, schedule/window where relevant, required approvals, and communication plan.
+2. Establish release entry criteria before deployment, including required reviews, passing quality/security gates, acceptance evidence, compatible configuration and migrations, backup/recovery readiness, and operational monitoring appropriate to risk.
+3. Build and verify an immutable release artifact once, then promote the same artifact across environments where the platform supports it. Record its version or digest and the source commit.
+4. For each material release, document deployment steps, expected duration or checkpoints where useful, health indicators, validation/smoke tests, stop conditions, rollback or forward-recovery decision criteria, and responsible decision authority.
+5. Assess rollback feasibility before release, including application/database compatibility, schema and data changes, external side effects, irreversible operations, and dependency versions. Prefer backward-compatible expand-and-contract migrations when appropriate.
+6. Define and test a rollback or forward-recovery procedure in a safe environment before high-risk releases. If rollback is unsafe or impossible, state that explicitly and provide a verified mitigation/forward-fix and recovery plan before proceeding.
+7. Use progressive rollout (such as canary or phased deployment) when supported and justified by risk. Define the signals and thresholds that pause or stop rollout; do not invent thresholds without a baseline or owner agreement.
+8. Monitor release health during and after rollout using relevant technical and user-impact signals. Stop or roll back when pre-agreed failure conditions are met, following the authorized decision process.
+9. Do not perform production deployment, rollback, traffic shifting, or release cancellation unless explicitly authorized or already covered by an approved automated release policy. Do not treat a started workflow as a completed release.
+10. After release, verify deployed version, service health, critical user journeys, migrations, and relevant alerts. Record outcome, deviations, incidents, and follow-up actions.
+11. Maintain release notes that identify user-visible changes, breaking changes, known limitations, required actions, and migration/rollback notes as applicable.
+12. Preserve a release record linking the source commit, artifact, workflow, environment, approvals, deployment/rollback events, verification evidence, and final status.
+
+### 16.7 Observability
+
+1. Design observability into operationally significant services and workflows. Select logs, metrics, traces, events, and health signals according to service architecture, user impact, risk, and support needs.
+2. Use structured, machine-queryable logs with consistent timestamps, severity, service/component identity, environment, and correlation/trace identifiers where applicable. Logs must explain meaningful events without exposing secrets, credentials, tokens, or unnecessary personal data.
+3. Define metrics for key service and business behaviors where meaningful, such as availability, latency, traffic, errors, saturation, queue/backlog depth, and critical workflow outcomes. Define units, aggregation, labels, source, and limitations.
+4. Instrument distributed request paths with correlation IDs and distributed traces where multiple services or asynchronous boundaries make tracing useful. Propagate context consistently without placing sensitive data in trace attributes.
+5. Define health/readiness/liveness checks that reflect actual ability to serve traffic and dependencies; avoid checks that report healthy while critical functionality is unavailable.
+6. For services with meaningful reliability objectives, define measurable SLIs and owner-approved SLO targets. Define the measurement window, query/source, exclusions, and error-budget interpretation. Do not invent an SLA or claim an SLO is met without evidence.
+7. Create actionable alerts for user-impacting symptoms and urgent failure conditions. Each alert must have a defined severity, trigger rationale, owner/on-call or escalation path, and response/runbook link where appropriate. Avoid noisy alerts without an action.
+8. Establish dashboards or equivalent views for critical service health, release health, and relevant business/user outcomes. Ensure the intended operators can access them.
+9. Set retention, access, sampling, and redaction policies appropriate to privacy, security, legal, and cost constraints. Restrict access to sensitive telemetry and avoid collecting data without a defined operational purpose.
+10. Test instrumentation and alert behavior where practical, including verifying that critical events are emitted, dashboards reflect expected signals, and alert routes reach the intended responders.
+11. During releases and incidents, use telemetry to verify impact and recovery. Correlate signals with deploys and configuration changes when possible.
+12. Document observability gaps and uninstrumented critical paths. Do not describe a system as fully observable or monitored merely because a logging or monitoring tool is installed.
+
+### 16.8 Incident management and postmortems
+
+1. Maintain a proportionate incident response process for operationally significant systems. Define severity levels, incident declaration authority, incident lead/roles, communication channels, escalation paths, and service/customer impact assessment.
+2. When an incident is suspected, prioritize human safety where relevant, containment, service restoration, data integrity, and reduction of user impact. Follow the approved incident and security-response procedures; do not delay urgent escalation while seeking perfect diagnosis.
+3. Preserve relevant evidence, timestamps, logs, traces, deployment/configuration history, and actions taken. Protect sensitive data and maintain access controls and retention requirements.
+4. Maintain a clear incident timeline and status updates for affected stakeholders at a cadence appropriate to severity. Communicate confirmed facts, current impact, mitigations, uncertainties, and next update; do not speculate or conceal material impact.
+5. Record the incident's scope, start/detection/mitigation/recovery times where known, affected services/users/data, severity, contributing conditions, response actions, and current status.
+6. After every major incident, and for recurring or high-impact lower-severity incidents, conduct a blameless postmortem within a timeframe appropriate to severity and organizational policy.
+7. A postmortem must include a concise summary, impact, timeline, detection and response assessment, contributing factors/root-cause analysis with evidence and uncertainty, what went well, what did not, and actionable corrective/preventive actions.
+8. Assign each action an owner, priority, due date or target checkpoint, and observable completion condition. Track actions in the canonical work system and review overdue or ineffective actions.
+9. Distinguish root causes, contributing factors, and triggers. Avoid blame, unsupported certainty, and explanations that stop at individual error when system conditions contributed.
+10. Feed lessons into tests, threat models, architecture/ADRs, runbooks, alerting, training, release controls, and the harness as appropriate. Verify that corrective actions reduce recurrence or impact.
+11. For security, privacy, safety, or legal incidents, follow applicable notification, evidence-preservation, and escalation obligations. Do not publish sensitive incident details or notify external parties without appropriate authorization.
+12. Do not claim an incident is resolved until recovery checks and relevant service/user-impact verification have been observed. Keep residual risks and follow-up actions visible.
 
 ## 17. Metrics and continuous improvement
 
