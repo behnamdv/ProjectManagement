@@ -1,0 +1,43 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs
+*.log
+logs/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+.tmp/
+.temp/
+.cache/
+tmp/
+temp/
+
+# Common generated output (keep only entries relevant to the chosen stack)
+coverage/
+dist/
+build/
+out/
+
+# Dependencies (uncomment/use the appropriate entries for the selected stack)
+# node_modules/
+# vendor/
+# .venv/
+# venv/
+# __pycache__/
