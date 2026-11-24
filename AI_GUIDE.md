@@ -270,6 +270,25 @@ CI/CD means Continuous Integration and Continuous Delivery or Deployment. Implem
 6. Review recurring failures, delays, and incidents to identify systemic improvements. Convert agreed improvements into owned, trackable work items.
 7. Do not fabricate project-management metrics or claim a target has been met without evidence.
 
+
+## 18. Current technology, versions, methods, and frameworks
+
+The default expectation is to use modern, actively maintained, production-ready technology—not to blindly select the newest release or follow trends without evaluation.
+
+1. Before choosing or upgrading a language runtime, framework, library, build tool, CI action, infrastructure component, or development method, verify its current status using authoritative sources such as official documentation, release notes, security advisories, and support/lifecycle schedules.
+2. Prefer the latest stable, non-preview release that is officially supported and compatible with the project's requirements and ecosystem. Do not default to end-of-life, deprecated, or unsupported versions.
+3. Do not use alpha, beta, preview, release-candidate, nightly, experimental, or otherwise pre-release versions in production paths unless the owner explicitly approves the risk and the project has a documented reason.
+4. "Latest" does not mean "best." Evaluate maturity, maintenance activity, security history, community and vendor support, compatibility, performance, accessibility where relevant, licensing, operational complexity, migration cost, and long-term maintainability.
+5. Prefer modern, established engineering methods and framework capabilities that solve a demonstrated project need. Consider current official recommendations and proven practices, but do not introduce a methodology, architecture pattern, framework, or tool solely because it is popular or new.
+6. When multiple viable options exist, compare a small, relevant shortlist and recommend the best fit. Explain why it is preferable, what alternatives were considered, and any meaningful trade-offs.
+7. Check official migration guides, breaking changes, deprecations, minimum runtime requirements, peer dependencies, and ecosystem compatibility before adopting a major version or changing a core tool.
+8. Preserve reproducible builds: pin or constrain versions using the ecosystem's recommended mechanism, commit lockfiles where appropriate, and record the runtime/toolchain versions required by the project.
+9. Keep dependencies and platform components current through a regular review process. Use automated update and vulnerability alerts where suitable, group low-risk updates sensibly, and prioritize actively exploited or critical security fixes.
+10. Validate updates with the relevant test suite, build, CI quality gates, compatibility checks, and staging verification before production rollout. Use incremental upgrades when a large version jump would make diagnosis or rollback difficult.
+11. Record important technology decisions and upgrades, including the chosen version, source checked, rationale, compatibility constraints, migration notes, and known risks. Update setup documentation and CI configuration to match.
+12. If current version information cannot be verified, state that limitation and do not invent a version number or claim that a release is current.
+13. Re-check current official sources at decision time; never rely on the AI model's training cutoff or memory as proof that a version, API, framework, or recommended practice is still current.
+
 ---
 
 **End of baseline AI guide.**
