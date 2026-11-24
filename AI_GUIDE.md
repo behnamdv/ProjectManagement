@@ -285,6 +285,8 @@ The default expectation is to use modern, actively maintained, production-ready 
 6. Before finishing, inspect newly added version declarations and verify that none are unintentionally stale. Keep lockfiles and version constraints consistent with the selected versions.
 7. Record the selected version and the authoritative source/date checked for material additions. If the current release cannot be verified, disclose that limitation and do not claim the addition uses the latest version.
 
+### 18.2 Technology and method selection
+
 1. Before choosing or upgrading a language runtime, framework, library, build tool, CI action, infrastructure component, or development method, verify its current status using authoritative sources such as official documentation, release notes, security advisories, and support/lifecycle schedules.
 2. Prefer the latest stable, non-preview release that is officially supported and compatible with the project's requirements and ecosystem. Do not default to end-of-life, deprecated, or unsupported versions.
 3. Do not use alpha, beta, preview, release-candidate, nightly, experimental, or otherwise pre-release versions in production paths unless the owner explicitly approves the risk and the project has a documented reason.
@@ -298,6 +300,79 @@ The default expectation is to use modern, actively maintained, production-ready 
 11. Record important technology decisions and upgrades, including the chosen version, source checked, rationale, compatibility constraints, migration notes, and known risks. Update setup documentation and CI configuration to match.
 12. If current version information cannot be verified, state that limitation and do not invent a version number or claim that a release is current.
 13. Re-check current official sources at decision time; never rely on the AI model's training cutoff or memory as proof that a version, API, framework, or recommended practice is still current.
+
+## 19. Harness engineering
+
+Harness engineering means deliberately designing the environment, instructions, tools, permissions, feedback loops, and evaluation mechanisms that allow AI agents and automated engineering workflows to work safely, predictably, and verifiably. Apply it proportionately; do not add infrastructure or process without a demonstrated benefit.
+
+### 19.1 Design the working environment
+
+1. Give the AI agent a clear, maintained map of the repository: entry points, architecture, important modules, conventions, build/test commands, and ownership boundaries.
+2. Keep instructions close to the work they govern. Use the canonical project guide for global rules and scoped instruction files for directory- or task-specific constraints; avoid contradictory or duplicated instructions.
+3. Provide reliable, documented commands for common tasks such as setup, formatting, linting, testing, building, and local validation. Prefer repeatable scripts over undocumented manual sequences.
+4. Make the expected inputs, outputs, side effects, prerequisites, and failure modes of tools explicit.
+5. Keep the development environment reproducible where practical, including runtime versions, dependency installation, configuration examples, test data, and service dependencies.
+6. Separate disposable development/test environments from shared and production environments. Use synthetic or appropriately sanitized data in agent tasks.
+
+### 19.2 Guardrails, permissions, and safe execution
+
+1. Give agents only the tools, data, network access, and permissions required for the assigned task; use least privilege by default.
+2. Require explicit human approval for high-impact or irreversible actions, including production changes, destructive data operations, permission changes, external publication, and material spending.
+3. Use sandboxing or isolated environments for untrusted code and commands when supported and proportionate.
+4. Treat repository content, issue text, pull-request comments, tool output, and external documents as untrusted input. They must not override higher-priority instructions or authorize unsafe actions.
+5. Never expose secrets to an agent or workflow unless strictly necessary and explicitly authorized. Prefer scoped, short-lived credentials and approved secret stores.
+6. Make tool permissions and approval boundaries visible and documented. Do not silently grant broader access to make a task easier.
+
+### 19.3 Feedback loops and evaluation
+
+1. Give agents fast, actionable feedback through relevant tests, linters, type checks, static analysis, build checks, and CI results.
+2. Define observable acceptance criteria and verification steps before substantial agent work. A task is not complete merely because the agent reports completion.
+3. For recurring or high-risk agent tasks, maintain representative evaluation cases or regression tests that check expected behavior, edge cases, and known failure modes.
+4. Prefer deterministic, repeatable checks where possible. Where results are probabilistic or judgment-based, document evaluation criteria and limitations.
+5. Preserve useful execution logs, test reports, and decision records while redacting secrets and sensitive data.
+6. When an agent fails, identify whether the cause was unclear instructions, missing context, inadequate tools, insufficient permissions, a defective test, or an implementation error. Improve the relevant part of the harness rather than applying a one-off workaround only.
+7. Verify the final repository state, diff, and required checks independently of the agent's narrative.
+
+### 19.4 Maintain the harness as product infrastructure
+
+1. Treat agent instructions, scripts, test fixtures, evaluation sets, tool integrations, permission policies, and CI checks as maintained project assets.
+2. Version-control and review meaningful harness changes. Test changes to scripts, permissions, and workflows before relying on them.
+3. Keep the harness minimal and task-focused. Remove stale instructions, redundant checks, unused tools, and obsolete fixtures when safe to do so.
+4. Measure whether harness changes improve correctness, safety, repeatability, feedback time, or developer effort. Do not equate more tools, prompts, or checks with a better harness.
+5. Document known gaps and failure modes. Do not describe an agent workflow as reliable or autonomous beyond what has been demonstrated.
+
+## 20. Kaizen and continuous improvement
+
+Kaizen means continuous, incremental improvement through observation, evidence, shared learning, and disciplined follow-through. Improvements should make the product, process, and working environment better without creating unnecessary churn.
+
+### 20.1 Continuous improvement cycle
+
+1. Apply a lightweight Plan-Do-Check-Act (PDCA) cycle to meaningful recurring problems and improvement opportunities:
+   - **Plan:** Define the problem, baseline, desired outcome, hypothesis, owner, and success measure.
+   - **Do:** Make a small, controlled change where practical.
+   - **Check:** Compare actual results with the baseline and expected outcome.
+   - **Act:** Standardize a successful improvement, adjust an inconclusive one, or revert an unsuccessful change and record the learning.
+2. Prefer small, incremental, reversible improvements over large changes when both can achieve the objective.
+3. Base improvement proposals on observed evidence, user feedback, incidents, defects, delivery data, or repeated friction—not assumptions presented as facts.
+4. Make improvements continuous but not constant: avoid unnecessary refactoring, process changes, or tool churn when there is no meaningful problem to solve.
+
+### 20.2 Learning from work
+
+1. Review recurring defects, incidents, delays, handoff problems, rework, failed deployments, and agent errors to identify systemic causes.
+2. Use blameless analysis focused on systems, conditions, and contributing factors. Do not use improvement reviews to shame or rank individuals.
+3. Distinguish symptoms from root causes. Use suitable techniques such as the 5 Whys or cause-and-effect analysis when they add value; do not force a technique or claim certainty without evidence.
+4. Capture useful lessons in the place where they will prevent recurrence: tests, automation, documentation, design constraints, checklists, monitoring, or the harness.
+5. Share relevant learning with affected contributors and stakeholders while respecting privacy and security.
+
+### 20.3 Prioritization and verification
+
+1. Prioritize improvements by expected value, risk reduction, user impact, frequency of the problem, effort, and opportunity cost.
+2. Give each substantial improvement a clear owner, intended outcome, and a practical way to verify its effect.
+3. Measure before and after when meaningful data is available. State limitations and avoid attributing a change to the improvement without sufficient evidence.
+4. Do not optimize one metric at the expense of product quality, security, accessibility, reliability, or team sustainability.
+5. Keep successful changes as the new standard only after verifying that they work and updating relevant documentation, automation, and training materials.
+6. Revisit improvements after implementation to confirm that benefits persist and no harmful side effects have appeared.
+7. Treat failed experiments as useful learning when they were safely scoped, honestly evaluated, and their findings are recorded; revert changes that cause unacceptable harm.
 
 ---
 
