@@ -1,6 +1,28 @@
-# Project Name
+# ProjectManagement
 
-> Replace this section with a one-paragraph description of the project.
+A reusable, technology-agnostic project template for organizing project delivery and establishing consistent software engineering practices. It includes project documentation, AI engineering guidelines, contribution and security guidance, and GitHub issue and pull-request templates. Adapt it to the needs, team, and technology stack of each new project.
+
+## معرفی فارسی
+
+**ProjectManagement** یک قالب عمومی و قابل‌بازتولید برای سامان‌دهی مدیریت پروژه و ایجاد رویه‌های یکپارچه مهندسی نرم‌افزار است. این مخزن شامل مستندات پایه پروژه، راهنمای جامع و الزام‌آور برای فعالیت‌های مهندسی هوش مصنوعی، دستورالعمل‌های مشارکت و امنیت، و الگوهای Issue و Pull Request در GitHub است. می‌توان آن را متناسب با نیازها، اعضای تیم و فناوری‌های هر پروژه جدید سفارشی‌سازی کرد.
+
+## English
+
+**ProjectManagement** is a reusable, technology-agnostic template for organizing project delivery and establishing consistent software engineering practices. It provides baseline project documentation, comprehensive AI engineering guidelines, contribution and security guidance, and GitHub issue and pull-request templates. Adapt it to the requirements, team, and technology stack of each new project.
+
+## 中文介绍
+
+**ProjectManagement** 是一个可复用、与具体技术栈无关的项目模板，旨在帮助团队组织项目交付并建立一致的软件工程实践。仓库提供基础项目文档、全面的 AI 工程规范、贡献与安全指南，以及 GitHub Issue 和 Pull Request 模板。每个新项目都可以根据自身需求、团队情况和技术栈进行调整。
+
+## Descripción en español
+
+**ProjectManagement** es una plantilla reutilizable e independiente de tecnologías concretas para organizar la ejecución de proyectos y establecer prácticas coherentes de ingeniería de software. Incluye documentación básica del proyecto, directrices completas de ingeniería para IA, pautas de contribución y seguridad, y plantillas de incidencias (Issues) y solicitudes de cambios (Pull Requests) de GitHub. Puede adaptarse a las necesidades, al equipo y a la tecnología de cada nuevo proyecto.
+
+## Beschreibung auf Deutsch
+
+**ProjectManagement** ist eine wiederverwendbare, technologieunabhängige Vorlage zur Strukturierung der Projektdurchführung und zur Etablierung einheitlicher Softwareentwicklungspraktiken. Das Repository enthält grundlegende Projektdokumentation, umfassende Richtlinien für KI-gestützte Entwicklungsarbeit, Hinweise zu Beiträgen und Sicherheit sowie Vorlagen für GitHub-Issues und Pull Requests. Die Vorlage lässt sich an die Anforderungen, das Team und den Technologie-Stack jedes neuen Projekts anpassen.
+
+---
 
 ## Overview
 
