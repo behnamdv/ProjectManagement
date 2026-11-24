@@ -275,6 +275,16 @@ CI/CD means Continuous Integration and Continuous Delivery or Deployment. Implem
 
 The default expectation is to use modern, actively maintained, production-ready technology—not to blindly select the newest release or follow trends without evaluation.
 
+### 18.1 Version rule for everything newly added
+
+1. Whenever adding anything new to the project that has a version or release channel—including a runtime, framework, library, package, plugin, SDK, CLI, build tool, compiler, container/base image, GitHub Action, CI/CD component, infrastructure module, API integration, or platform feature—verify the latest available stable release at the time of implementation using authoritative sources.
+2. Use that latest stable release by default, provided it is officially supported and compatible with the project's runtime, framework, platform, other dependencies, and stated requirements. Do not copy an older version from an example, tutorial, generated snippet, or the AI's memory without checking it.
+3. Do not use preview, alpha, beta, release-candidate, nightly, experimental, deprecated, or end-of-life releases as the default for new additions. Use one only with the owner's explicit approval and a documented justification.
+4. If the latest stable release is incompatible, unsupported in the project's environment, or creates a material security, reliability, or migration risk, choose the newest stable version that is compatible and supported. Explain the constraint and why the latest release cannot be used.
+5. Apply this rule to newly written configuration and code as well as dependencies—for example, current supported syntax, APIs, configuration formats, workflow action versions, and recommended integration methods.
+6. Before finishing, inspect newly added version declarations and verify that none are unintentionally stale. Keep lockfiles and version constraints consistent with the selected versions.
+7. Record the selected version and the authoritative source/date checked for material additions. If the current release cannot be verified, disclose that limitation and do not claim the addition uses the latest version.
+
 1. Before choosing or upgrading a language runtime, framework, library, build tool, CI action, infrastructure component, or development method, verify its current status using authoritative sources such as official documentation, release notes, security advisories, and support/lifecycle schedules.
 2. Prefer the latest stable, non-preview release that is officially supported and compatible with the project's requirements and ecosystem. Do not default to end-of-life, deprecated, or unsupported versions.
 3. Do not use alpha, beta, preview, release-candidate, nightly, experimental, or otherwise pre-release versions in production paths unless the owner explicitly approves the risk and the project has a documented reason.
