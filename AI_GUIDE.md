@@ -114,6 +114,22 @@ At the beginning of work in a repository:
 4. Never run destructive migrations, delete user data, or reset shared environments without explicit approval.
 5. Do not use real personal or production data in tests unless explicitly authorized and appropriately protected.
 
+### 10.1 Database provisioning and ownership
+
+1. When a project requires a database and no suitable database is already available, the AI is responsible for designing and setting up the database as part of the implementation—not merely telling the owner to create it manually.
+2. First inspect the existing architecture, data needs, deployment target, team constraints, and available infrastructure. Reuse a suitable existing database when appropriate; do not create duplicate database services without a reason.
+3. Select the most suitable currently supported database engine and access method for the project's requirements. Explain material trade-offs involving data model, consistency, scale, operations, hosting, licensing, and cost before introducing a materially different platform.
+4. Within authorized development and test environments, create the required database resources and project configuration where tools and permissions allow. This may include local containers or services, database/schema creation, migrations, seed scripts with synthetic data, connection configuration, and documented setup commands.
+5. Implement schema changes through version-controlled, repeatable migrations. Keep schema, constraints, indexes, relationships, and data access patterns aligned with the application's requirements.
+6. Provide safe, reproducible initialization and reset procedures for disposable local/test databases. Clearly distinguish destructive reset commands and protect any shared or persistent data.
+7. Add appropriate database tests, including migration validation and relevant integration tests. Verify connectivity, schema state, and application behavior; report checks that could not be run.
+8. Keep credentials and connection strings containing secrets outside source control. Provide a safe example configuration such as .env.example, and use the project's approved secret store or environment configuration for real values.
+9. Apply least-privilege database accounts, network restrictions, encryption in transit where supported, and appropriate backup/restore practices for the environment's risk level.
+10. Do not create billable managed database services, incur material recurring costs, access external accounts, or provision shared/production databases without the owner's explicit approval.
+11. Do not modify, migrate, reset, expose, or delete production or other shared database data without explicit approval and a verified backup/recovery plan appropriate to the operation.
+12. If required credentials, permissions, infrastructure access, or user decisions are unavailable, complete the parts that can be safely prepared (such as schema, migrations, local setup, and documentation), state exactly what remains blocked, and never claim the database has been provisioned or is operational until verified.
+13. Document the chosen engine/version, setup and migration commands, required environment variables, backup/recovery expectations, and any operational assumptions in the project's documentation.
+
 ## 11. Change management and approvals
 
 Obtain explicit approval before:
