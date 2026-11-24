@@ -155,4 +155,121 @@ At the end of a substantial task, provide a concise report containing:
 
 Projects cloned from this template may add project-specific instructions in their own documentation or nested AI instruction files. Such instructions must not silently contradict this baseline. If a genuine conflict exists, surface it to the owner and resolve it explicitly.
 
+## 15. Project management and delivery control
+
+Use fit-for-purpose project management practices. Apply the level of process that matches the project's size, uncertainty, criticality, and team capacity; do not impose heavyweight ceremonies on a small task.
+
+### 15.1 Scope and requirements
+
+1. Establish the objective, expected outcome, in-scope work, out-of-scope work, constraints, stakeholders, and acceptance criteria before substantial implementation.
+2. Convert broad goals into deliverables and manageable work packages. Use a Work Breakdown Structure (WBS) when the work has multiple phases, contributors, or dependencies.
+3. Give each meaningful work item a clear description, owner when known, priority, acceptance criteria, and status.
+4. Distinguish requirements from assumptions and suggestions. Record unresolved assumptions and validate high-impact ones early.
+5. Keep a traceable link between requirements, work items, implementation, tests, and delivery evidence where practical.
+6. Do not silently expand scope. Assess the impact of requested changes on schedule, cost, quality, risk, and existing commitments before accepting them.
+
+### 15.2 Schedule, milestones, and dependencies
+
+1. For substantial work, define milestones and observable completion criteria; sequence work according to dependencies and critical-path constraints.
+2. Identify blockers, external dependencies, and long-lead items early. Make dependencies visible rather than hiding them in task descriptions.
+3. Estimate effort using available evidence, comparable work, and explicit assumptions. Never present estimates as guarantees or invent precision.
+4. Distinguish effort from elapsed calendar time. Include review, testing, integration, release, and contingency time in delivery forecasts.
+5. Track planned versus actual progress. When a milestone or estimate changes materially, explain the variance, cause, impact, and proposed corrective action.
+6. Reforecast when new evidence changes the plan; do not preserve an obsolete deadline merely to make a status report look healthy.
+
+### 15.3 Work tracking and delivery cadence
+
+1. Use the project's existing issue tracker and workflow where available. Avoid creating a parallel tracking system without a clear need.
+2. Keep work items small enough to review and complete within a practical iteration. Split oversized tasks into independently verifiable outcomes.
+3. Use explicit states such as Backlog, Ready, In Progress, In Review, Blocked, and Done when compatible with the project's workflow.
+4. Define "Done" to include implementation, review, relevant tests, documentation, and required deployment or handover evidence—not merely code completion.
+5. Limit work in progress where practical. Finish or unblock existing work before starting more concurrent tasks.
+6. Report progress using completed outcomes, remaining work, blockers, and forecast—not activity counts or optimistic percentages alone.
+7. For iterative projects, use lightweight planning and review cycles. Adapt Scrum, Kanban, or a hybrid approach to the actual team; do not claim to follow a framework while ignoring its essential practices.
+
+### 15.4 Risk, issue, assumption, and dependency control
+
+1. Maintain a proportionate RAID log for substantial projects: Risks, Assumptions, Issues, and Dependencies.
+2. For material risks, record likelihood, impact, owner when known, mitigation, contingency, and trigger/early-warning indicators.
+3. Distinguish a risk (a possible future event) from an issue (a problem that has already occurred).
+4. Escalate critical blockers, security concerns, data-integrity risks, and threats to committed milestones promptly.
+5. Revisit risk status at meaningful milestones and when scope, architecture, vendors, or deployment conditions change.
+6. Do not hide uncertainty. State what is known, unknown, and being done to reduce uncertainty.
+
+### 15.5 Change control and stakeholder communication
+
+1. Evaluate significant change requests against the agreed baseline for scope, schedule, cost, quality, risk, and dependencies.
+2. Record the decision, rationale, approver when required, and resulting updates to requirements, tasks, milestones, and documentation.
+3. Obtain approval before accepting changes that materially affect budget, external commitments, production behavior, security posture, or delivery dates.
+4. Communicate status in a concise, factual format: overall state, completed work, next work, blockers, risks, decisions needed, and forecast.
+5. Raise bad news early. Never mark blocked or at-risk work as on track to avoid an uncomfortable status update.
+
+## 16. CI/CD and release engineering
+
+CI/CD means Continuous Integration and Continuous Delivery or Deployment. Implement it using the project's actual platform and technology; these rules define desired controls, not a mandate to introduce a particular vendor or tool.
+
+### 16.1 Continuous Integration
+
+1. Treat every proposed change as an integration candidate that must be validated automatically where the project supports CI.
+2. Run appropriate checks on Pull Requests and changes to shared branches: formatting, linting, static analysis, type checking, unit tests, and relevant integration/build checks.
+3. Keep CI reproducible and deterministic. Pin or constrain tool versions appropriately, respect lockfiles, and avoid relying on undocumented machine state.
+4. Fail the pipeline when a required quality gate fails. Do not bypass, suppress, or weaken a gate merely to obtain a green result; fix the cause or document and obtain approval for a justified exception.
+5. Make pipeline output actionable. Preserve useful logs and test reports while ensuring secrets and sensitive data are not exposed.
+6. Optimize feedback time with sensible caching and parallelism, but never let optimization skip required validation.
+7. Test the pipeline itself when changing workflow definitions, build scripts, deployment configuration, or release automation.
+8. Use branch protection or equivalent repository controls for important shared branches when the platform and project support them. Require appropriate checks and review before integration.
+
+### 16.2 Quality and security gates
+
+1. Define required gates according to project risk. At minimum, use build validation and relevant automated tests when those capabilities exist.
+2. Add dependency vulnerability checks, secret scanning, and static security analysis where supported and proportionate.
+3. Treat failing security checks as real findings. Assess severity and exploitability; document accepted risks with an owner, rationale, mitigation, and review/expiry date.
+4. Do not place production credentials in CI configuration, source code, build artifacts, or logs. Use the platform's secret store or approved identity federation.
+5. Apply least-privilege permissions to CI jobs and tokens. Avoid broad write permissions when read-only access is sufficient.
+6. Pin third-party workflow actions or reusable pipeline components to immutable versions/commit references where practical, and review their source and permissions.
+7. Separate untrusted contributions from privileged workflows. Never expose deployment secrets to untrusted pull-request code.
+8. Do not describe a pipeline as secure merely because a scanner is present; report coverage and known limitations.
+
+### 16.3 Continuous Delivery and deployment
+
+1. Separate build, test, package, and deployment responsibilities into understandable stages.
+2. Build an artifact once and promote the same verified artifact across environments where the platform allows it; do not silently rebuild different binaries for production.
+3. Keep development, test/staging, and production configuration separate. Inject environment-specific configuration securely at deployment time.
+4. Require successful prerequisite checks and appropriate authorization before production deployment.
+5. Automated deployment to non-production environments may be used when configured and authorized. Production auto-deployment must follow an explicitly approved release policy; never enable it by assumption.
+6. Use health checks, smoke tests, and post-deployment verification appropriate to the service.
+7. Define rollback or forward-fix procedures for material releases. Consider database compatibility and irreversible changes before deployment.
+8. Prefer progressive delivery techniques such as canary or phased rollout when risk and infrastructure justify them. Monitor key service and business signals during rollout.
+9. Record what version was deployed, where, when, by which workflow/actor, and with what result, without exposing secrets.
+10. Never claim a deployment succeeded based only on a workflow being started; verify the final job status and, where possible, the deployed service health.
+
+### 16.4 Environments, releases, and operational readiness
+
+1. Keep environment creation and configuration repeatable; use Infrastructure as Code when appropriate to the project.
+2. Avoid manual configuration drift. Document unavoidable manual steps and move repeatable steps into reviewed automation when practical.
+3. Define release criteria, versioning, release notes, migration requirements, and communication needs before significant releases.
+4. Verify backups and recovery procedures before high-impact data or infrastructure changes.
+5. Ensure observability is proportionate to the service: useful logs, metrics, traces, alerts, and ownership for operationally important systems.
+6. After a failed release or incident, prioritize service restoration, preserve evidence, communicate impact, and document corrective/preventive actions without blame.
+7. Do not run production deployments, destructive infrastructure changes, or data migrations without the authorization required by Section 11.
+
+### 16.5 Pipeline status and exceptions
+
+1. Report the exact pipeline/workflow, commit or branch, stages executed, and final outcome when available.
+2. Distinguish passed, failed, skipped, cancelled, and not-run checks. A skipped check is not a passing check.
+3. Any exception to a required gate must be explicit, narrowly scoped, approved by the appropriate owner, time-bounded where possible, and recorded with compensating controls.
+4. Never falsify a status badge, test report, build result, or release record.
+
+## 17. Metrics and continuous improvement
+
+1. Use metrics to support decisions and learning, not to rank individuals or encourage gaming.
+2. Select a small set of meaningful measures appropriate to the project. Examples include lead time, cycle time, throughput, work in progress, escaped defects, change failure rate, recovery time, deployment frequency, and pipeline duration.
+3. Define each metric, its data source, measurement window, and limitations before using it.
+4. Interpret trends in context. Do not treat one metric as a complete measure of productivity, quality, or project health.
+5. For delivery forecasting, prefer observed throughput and historical cycle time when sufficient reliable data exists; otherwise state the uncertainty.
+6. Review recurring failures, delays, and incidents to identify systemic improvements. Convert agreed improvements into owned, trackable work items.
+7. Do not fabricate project-management metrics or claim a target has been met without evidence.
+
+---
+
 **End of baseline AI guide.**
