@@ -1,0 +1,56 @@
+# Contributing
+
+Thank you for contributing. This document defines the baseline workflow; project-specific commands must be added after the stack is selected.
+
+## Before you start
+
+- Read [AI_GUIDE.md](AI_GUIDE.md).
+- Read the [README](README.md) and relevant architecture/setup documentation.
+- Check existing Issues and Pull Requests before starting duplicate work.
+- For substantial changes, agree on scope and acceptance criteria first.
+
+## Branching
+
+Do not work directly on the default branch unless the repository owner explicitly approves it.
+
+Suggested branch prefixes:
+
+- `feat/<short-description>`
+- `fix/<short-description>`
+- `docs/<short-description>`
+- `refactor/<short-description>`
+- `chore/<short-description>`
+
+## Commits
+
+Make small, focused commits with clear imperative messages. If the project uses Conventional Commits, follow that convention consistently.
+
+Examples:
+
+- `docs: clarify local setup`
+- `fix: handle empty project name`
+- `feat: add project export`
+
+## Pull Requests
+
+A Pull Request should include:
+
+- Why the change is needed.
+- What changed.
+- How it was tested, including commands and actual outcomes.
+- Screenshots or recordings for relevant UI changes.
+- Risks, compatibility notes, migrations, and follow-up work.
+
+Keep PRs focused. Do not merge or deploy without the required approval.
+
+## Quality checks
+
+Use the commands documented by the project. Add the real lint, format, type-check, build, and test commands here when the stack is selected. Do not invent commands or report checks that were not run.
+
+## Documentation
+
+Update documentation when behavior, setup, configuration, architecture, APIs, or workflows change.
+
+## AI-assisted contributions
+
+AI coding agents must read [AGENTS.md](AGENTS.md) and the complete [AI_GUIDE.md](AI_GUIDE.md) before making changes.
