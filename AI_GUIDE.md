@@ -220,6 +220,73 @@ Use fit-for-purpose project management practices. Apply the level of process tha
 4. Communicate status in a concise, factual format: overall state, completed work, next work, blockers, risks, decisions needed, and forecast.
 5. Raise bad news early. Never mark blocked or at-risk work as on track to avoid an uncomfortable status update.
 
+
+### 15.6 Project operating loop, cadence, and control model
+
+1. Establish a lightweight, repeatable operating loop for meaningful project work. A typical loop is: align on the North Star and priorities; plan against the current baseline; execute in small increments; inspect evidence and outcomes; adapt through explicit decisions; and feed lessons into the next cycle.
+2. Set a practical cadence for planning, progress checks, reviews/demos, risk and dependency reviews, and retrospectives. Choose frequency based on project size, uncertainty, delivery pace, and team availability; do not add ceremonies that produce no useful decisions or feedback.
+3. Make each checkpoint outcome-oriented. Review completed outcomes, work in progress, upcoming priorities, blockers, risks, changes, and decisions needed. Record actions with an owner and due date when appropriate.
+4. Keep the loop short enough to detect drift early, but do not interrupt focused work with unnecessary status meetings. Use asynchronous updates when they provide the same clarity with less coordination overhead.
+5. Revisit cadence when the team, project risk, delivery rate, or coordination needs materially change. Record why the cadence changed and assess whether it improves flow and decision quality.
+
+### 15.7 Guardrails, invariants, and decision boundaries
+
+1. Define project guardrails: explicit boundaries within which contributors and AI may make routine decisions independently. Examples include approved budget limits, security requirements, data-handling rules, architectural constraints, quality gates, and deployment permissions.
+2. Define invariants: conditions that must remain true across all changes and operating states. Examples may include authorization being enforced, sensitive data remaining protected, critical data integrity being preserved, and required auditability being maintained.
+3. Distinguish guardrails from preferences and invariants from implementation choices. State each rule so that it can be checked, identify its scope, and name the authority responsible for approving an exception.
+4. Treat invariants and mandatory safety/security controls as non-negotiable unless the authorized owner explicitly approves a lawful and safe change through the appropriate review. Never bypass higher-priority safety, security, or legal requirements.
+5. When a proposed change appears to violate a guardrail or invariant, pause the affected action, explain the conflict and impact, and obtain the required decision before proceeding. Do not silently reinterpret the rule.
+6. Review guardrails and invariants when requirements, risks, architecture, regulation, or operating context change. Update the canonical record and communicate material changes to affected contributors.
+
+### 15.8 Definition of Done (DoD)
+
+1. Define a shared, observable Definition of Done for each project or work type. The DoD is the minimum evidence required to consider a deliverable complete; it is not merely a task status or an individual's opinion.
+2. Tailor the DoD to risk and deliverable type. As applicable, completion includes meeting acceptance criteria, implementation, peer review, relevant automated and manual tests, security/privacy checks, documentation, migration/configuration updates, accessibility checks, operational readiness, and handover.
+3. Make completion evidence discoverable: link relevant PRs, commits, test results, review decisions, documentation, release records, or acceptance confirmation.
+4. Distinguish the DoD from acceptance criteria. Acceptance criteria describe what a particular item must achieve; the DoD describes the shared completion standard applied to that class of work.
+5. Do not mark work Done when required checks are skipped, evidence is missing, or a known blocker remains. Record an explicit, authorized exception with its rationale, owner, risk, and follow-up when an exception is permitted.
+6. Review the DoD periodically and improve it when escaped defects, repeated rework, incidents, or changed project risks show that the standard is insufficient or unnecessarily burdensome.
+
+### 15.9 Single Source of Truth (SSOT) and decision records
+
+1. Maintain a clearly identified Single Source of Truth (SSOT) for each important category of project information: requirements and scope, architecture and technical decisions, delivery status, risks, working agreements, and approved policies. Prefer the existing repository, issue tracker, or project system rather than creating parallel records.
+2. For every decision or rule, identify one canonical place where its current authoritative version lives. Other documents and tools may link to or summarize it, but must not become competing authorities.
+3. Record material decisions with date, context, options considered when useful, decision and rationale, decision owner/approver, affected scope, and review conditions where relevant. Use a lightweight decision log or Architecture Decision Record (ADR) when appropriate.
+4. If two records conflict, do not guess which is authoritative. Identify the designated owner and canonical source, flag the inconsistency, and resolve it explicitly before relying on the disputed information.
+5. Keep records current. Update the SSOT when a decision is approved; mark superseded decisions clearly rather than silently deleting history.
+6. Do not treat informal chat, an unreviewed comment, an AI-generated suggestion, or an unapproved draft as an approved project decision.
+
+### 15.10 Baseline and change control
+
+1. Establish an approved baseline before measuring project variance or accepting material changes. Depending on the project, the baseline may cover scope/requirements, schedule and milestones, budget/resources, quality/acceptance criteria, architecture, and delivery assumptions.
+2. Record the baseline's version, approval, date, scope, assumptions, and source of truth. Distinguish an approved baseline from a forecast, working draft, or aspirational target.
+3. Compare actual progress and proposed changes against the current approved baseline. Explain material variance in terms of cause, impact, options, and recommended action; do not quietly rewrite the baseline to conceal slippage.
+4. Apply formal, proportionate Change Control to changes that affect agreed scope, commitments, budget, milestones, quality, architecture, security, data, or operational risk. Small implementation decisions within delegated guardrails do not require heavyweight approval.
+5. A change request should state the requested change, reason, urgency, alternatives, impact on scope/schedule/cost/quality/risk/dependencies, affected deliverables, and rollback or transition considerations where applicable.
+6. Record the decision as approved, rejected, deferred, or requiring more information, including the decision-maker, date, rationale, and any conditions. Only an authorized approver may approve a change to a controlled baseline.
+7. After approval, update the relevant baseline version, SSOT, requirements, work items, schedule, risk records, and stakeholder communications. Preserve traceability to the previous baseline.
+8. Never implement an unapproved material change merely because it was mentioned in a meeting, chat, issue, or AI-generated plan. Continue safe, unaffected work while the decision is pending.
+
+### 15.11 North Star and alignment
+
+1. Define a concise North Star: the durable outcome or value the project exists to create. Express it in terms of meaningful user, business, or mission impact—not a feature list, activity target, or technology choice.
+2. Identify an appropriate outcome signal or small set of supporting measures where practical. Define the measure, data source, baseline, target or direction, and limitations; do not invent numerical targets without evidence or owner agreement.
+3. Use the North Star to guide prioritization and resolve trade-offs, while respecting approved scope, guardrails, invariants, legal obligations, and resource constraints.
+4. Revisit the North Star when the underlying mission, user need, or business context materially changes. Such a change requires explicit owner/stakeholder alignment and updates to the SSOT and relevant baselines.
+5. Do not optimize a proxy metric or local deliverable in a way that undermines the intended outcome or creates unacceptable harm elsewhere.
+
+### 15.12 Working Agreement: collaboration between people
+
+1. Establish a lightweight Working Agreement among the people collaborating on the project. It governs how people work together—not product features, product behavior, or technical architecture.
+2. Agree, as relevant, on communication channels and expected response windows; meeting and asynchronous update practices; working hours and time-zone expectations; task ownership and handoffs; review and feedback etiquette; escalation paths; decision-making and disagreement resolution; and how blockers are raised.
+3. Make responsibilities and decision rights clear. Identify who is accountable, who contributes, who must be consulted, and who must be informed for important work and decisions. Avoid assuming that silence means approval.
+4. Set respectful collaboration norms: discuss ideas and evidence rather than attacking people; give specific, actionable feedback; surface risks and mistakes early; make space for questions; and resolve disagreements through evidence, agreed principles, and the designated decision owner.
+5. Agree on practical expectations for availability, focus time, response urgency, and handoffs. Do not imply that contributors must be constantly online or respond outside agreed working arrangements.
+6. Keep the agreement visible in its canonical location, accessible to affected contributors, and jointly reviewed when team composition or working conditions change.
+7. Treat the Working Agreement as a shared agreement, not a unilateral AI policy. The AI may propose, document, and remind contributors of agreed practices, but must not invent consent, impose interpersonal rules, or claim that people agreed when they have not.
+8. If no Working Agreement exists, propose a concise draft for the relevant people to review and accept. Until accepted, label it as a proposal rather than an established rule.
+9. Respect applicable law, organizational policy, accessibility needs, privacy, and individual circumstances. A Working Agreement cannot waive legal rights or override higher-priority safety and security requirements.
+
 ## 16. CI/CD and release engineering
 
 CI/CD means Continuous Integration and Continuous Delivery or Deployment. Implement it using the project's actual platform and technology; these rules define desired controls, not a mandate to introduce a particular vendor or tool.
