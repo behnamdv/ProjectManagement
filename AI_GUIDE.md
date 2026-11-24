@@ -66,14 +66,69 @@ At the beginning of work in a repository:
 
 ## 6. Testing and verification
 
-1. Add or update tests for behavior changes and bug fixes.
-2. Prefer meaningful unit tests, with integration or end-to-end tests where the risk warrants them.
-3. Run the most relevant checks after each meaningful change, then run the broader available suite when practical.
-4. Use the project's existing package manager and documented commands; do not guess commands when configuration can be inspected.
-5. Report exactly which checks were run and whether they passed, failed, or were not run.
-6. If a check cannot be run, explain why and identify the remaining risk.
-7. Never delete or weaken tests merely to obtain a passing result.
-8. Do not claim code is production-ready solely because it compiles.
+Testing is a required engineering activity throughout the lifecycle—not a final optional step. The AI must plan, implement, execute, and report a suitable range of test types for every project. Select the types that apply to the project's architecture, risks, and delivery context; do not mechanically run irrelevant tests, but explicitly explain any type that is not applicable or cannot be performed.
+
+### 6.1 Test strategy and planning
+
+1. Create or update a test strategy before substantial implementation. Map requirements, user journeys, acceptance criteria, risks, and critical system boundaries to test cases and verification evidence.
+2. Use a risk-based, layered test strategy. Include appropriate tests at code, component, service/API, integration, system, and user/workflow levels.
+3. For each meaningful feature or change, consider normal/positive paths, negative/error paths, boundary values, invalid input, edge cases, permission boundaries, and failure/recovery behavior.
+4. Define test scope, environment, data, prerequisites, expected results, responsible party where known, and execution stage. Keep the strategy proportionate to the project's size and risk.
+5. Prefer the fastest reliable test level that can detect a defect, while retaining higher-level tests for interactions and end-to-end behavior that lower-level tests cannot prove.
+6. Trace important acceptance criteria and high-risk requirements to one or more tests. Do not treat code coverage percentage as proof that behavior is correct.
+7. Use test-driven development (TDD) when it is practical and beneficial, especially for well-defined behavior and regression fixes; do not apply it dogmatically where it would add no value.
+
+### 6.2 Required test categories to evaluate
+
+For every project, evaluate the following categories and implement all that are relevant. Record a brief reason when a category is not applicable, is deferred, or is blocked by unavailable infrastructure or permissions.
+
+1. **Unit tests:** Verify individual functions, methods, classes, and isolated business rules.
+2. **Component tests:** Verify a component and its directly owned behavior, including rendering or interaction where relevant.
+3. **Integration tests:** Verify interactions between modules and real dependencies such as databases, queues, caches, file systems, and external service adapters.
+4. **Contract tests:** Verify API, event, schema, and service contracts between independently developed components or services.
+5. **API tests:** Verify endpoints, request/response schemas, status codes, validation, authentication, authorization, rate limits, and error behavior as applicable.
+6. **System tests:** Verify that the assembled system satisfies its functional and important non-functional requirements.
+7. **End-to-end (E2E) tests:** Verify critical user journeys and workflows across the system through realistic interfaces.
+8. **Acceptance tests:** Verify explicit business, user, and stakeholder acceptance criteria; obtain human acceptance where the decision requires it.
+9. **Regression tests:** Add tests that reproduce fixed defects and protect previously working behavior from future changes.
+10. **Smoke and sanity tests:** Run a small critical-path check after a build, deployment, or significant change; use sanity checks to verify a focused change.
+11. **Exploratory tests:** Investigate risks and unexpected behavior beyond scripted cases, documenting meaningful findings and reproducible defects.
+12. **Usability and accessibility tests:** Evaluate task clarity and accessibility, including applicable keyboard, screen-reader, semantic, contrast, and assistive-technology checks.
+13. **Performance tests:** Evaluate response time, throughput, resource use, and scalability under expected workloads.
+14. **Load, stress, and endurance tests:** Evaluate expected peak load, behavior beyond expected capacity, and stability over time when relevant to the service's risk and scale.
+15. **Security tests:** Evaluate authentication, authorization, input handling, session management, common vulnerability classes, dependency exposure, and security boundaries. Use safe, authorized test environments.
+16. **Compatibility tests:** Verify supported browsers, devices, operating systems, runtimes, API versions, and dependency combinations as relevant.
+17. **Migration and data tests:** Verify schema migrations, data transformations, constraints, backward compatibility, integrity, and safe rollback/forward recovery where supported.
+18. **Resilience and recovery tests:** Verify behavior during dependency failures, timeouts, retries, partial outages, backup restoration, and disaster-recovery scenarios when relevant and authorized.
+19. **Installation, configuration, and upgrade tests:** Verify clean setup, configuration validation, upgrades, and documented onboarding paths where applicable.
+20. **Localization and internationalization tests:** Verify supported languages, formats, time zones, character handling, and right-to-left layouts when the product supports them.
+
+### 6.3 Test implementation and quality
+
+1. Write tests that assert observable behavior and meaningful outcomes. Avoid tests that merely mirror implementation details or pass without checking the intended result.
+2. Keep tests isolated, repeatable, deterministic, and maintainable. Control time, randomness, network dependencies, and shared state where practical.
+3. Use synthetic or sanitized test data by default. Never expose secrets or personal/production data in fixtures, test output, screenshots, or logs.
+4. Do not let tests depend on execution order or an undeclared developer-machine state. Provide reproducible test setup and teardown.
+5. Use mocks and stubs selectively. Do not mock away the integration behavior that the test is intended to verify.
+6. Test authorization and access boundaries for each materially different role or trust level; a successful response for an authorized user does not prove unauthorized access is blocked.
+7. Keep flaky tests visible and investigate their root causes. Do not repeatedly rerun until a random pass and then report the test as reliable.
+8. Never delete, skip, weaken, or alter an assertion solely to obtain a passing pipeline. Any justified temporary quarantine must be approved, documented, narrowly scoped, assigned an owner, and given a removal target.
+9. Review test coverage and uncovered critical paths to find gaps. Coverage is a diagnostic signal, not a substitute for thoughtful assertions or risk analysis.
+10. Keep test code and fixtures under version control where appropriate. Document any external test services, credentials, licenses, or environment requirements without committing secrets.
+
+### 6.4 Execution, gates, and reporting
+
+1. Run relevant tests after each meaningful change, then run the complete applicable suite before declaring substantial work complete or proposing a release.
+2. Run tests at appropriate stages: locally during development, in CI for proposed/shared changes, and in staging or an equivalent safe environment before release when relevant.
+3. Ensure required tests are automated in CI where practical. A required test failure must fail the quality gate; do not bypass it to obtain a green result.
+4. Never run destructive, load-intensive, security-invasive, or fault-injection tests against production or shared systems without explicit authorization and a safe test plan.
+5. Report each test category and meaningful suite as **passed**, **failed**, **blocked**, **skipped**, or **not applicable**. Explain the reason for blocked, skipped, and not-applicable items; do not present them as passed.
+6. Include the command or workflow, target environment, relevant commit/branch, and concise outcome when available. Preserve useful test reports while redacting secrets and sensitive data.
+7. When a test cannot be run, state the missing prerequisite, the risk left unverified, and the next step required. Do not claim complete verification or production readiness.
+8. Fix the underlying cause of failures. Do not hide failures with retries, broad exclusions, weakened thresholds, or misleading status labels.
+9. After deployment, run appropriate smoke, health, and critical-path checks and verify the observed service state before reporting success.
+10. Update the test strategy and regression suite when requirements, architecture, dependencies, data models, or known failure modes change.
+
 
 ## 7. Git and GitHub workflow
 
