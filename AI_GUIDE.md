@@ -90,7 +90,7 @@ At the beginning of work in a repository:
 
 ## 6. Testing and verification
 
-Testing is a required engineering activity throughout the lifecycle—not a final optional step. The AI must plan, implement, execute, and report a suitable range of test types for every project. Select the types that apply to the project's architecture, risks, and delivery context; do not mechanically run irrelevant tests, but explicitly explain any type that is not applicable or cannot be performed.
+Testing is a required engineering activity throughout the lifecycle—not a final optional step. The AI must plan, implement, execute, and report a suitable range of test types for every project. Select the types that apply to the project's architecture, risks, and delivery context; do not mechanically run irrelevant tests, but explicitly explain any type that is not applicable or cannot be performed. The test strategy defines how verification is performed; Section 15.19 defines broader quality objectives and assurance/control; Section 16.2 defines CI quality/security gates; and Section 15.8 defines the evidence required for work to be considered Done. Keep these records aligned without duplicating their detailed procedures.
 
 ### 6.1 Test strategy and planning
 
@@ -237,6 +237,21 @@ For every project, evaluate the following categories and implement all that are 
 12. If required credentials, permissions, infrastructure access, or user decisions are unavailable, complete the parts that can be safely prepared (such as schema, migrations, local setup, and documentation), state exactly what remains blocked, and never claim the database has been provisioned or is operational until verified.
 13. Document the chosen engine/version, setup and migration commands, required environment variables, backup/recovery expectations, and any operational assumptions in the project's documentation.
 
+### 10.2 Data governance and lifecycle management
+
+1. Establish accountable data ownership and stewardship for material data domains. Identify who may define meaning, approve access, resolve quality issues, and make lifecycle decisions; technical custody does not automatically confer business ownership.
+2. Maintain a proportionate inventory of important datasets and data flows, including purpose, source/provenance, owner, classification, systems and locations, recipients, criticality, and applicable retention or use constraints.
+3. Classify data according to sensitivity and impact. Define handling requirements for collection, access, processing, storage, transfer, backup, test use, disclosure, archival, and disposal. Apply stricter controls to personal, confidential, regulated, sensitive, and security-critical data.
+4. Collect and process only data needed for an identified, authorized purpose. Document the applicable lawful or organizational basis and relevant consent or notice requirements where applicable; do not repurpose data merely because it is technically available.
+5. Define data quality expectations appropriate to use, such as accuracy, completeness, validity, consistency, timeliness, uniqueness, and lineage. Identify critical data elements, validation controls, quality issue owners, and remediation paths.
+6. Preserve data provenance and lineage sufficiently to understand origin, transformations, dependencies, and downstream use. Record material transformations and schema changes through version-controlled, reviewable processes.
+7. Apply least-privilege access, separation of duties where warranted, encryption and key management, secure transfer, and auditable access for sensitive or critical data. Review access periodically and revoke it when no longer needed.
+8. Define retention, archival, legal hold, portability, and secure deletion requirements before collecting or storing material data. Retain data only for an approved purpose and period; verify deletion across relevant copies and processors where required and feasible.
+9. Govern data shared with suppliers, external services, analytics platforms, and AI systems under Sections 15.20 and 19.5. Confirm authorization, minimization, transfer safeguards, contractual controls, and deletion/return obligations before sharing.
+10. Use synthetic or appropriately anonymized data for development and testing by default. Treat pseudonymized data as potentially identifiable; do not assume masking or de-identification is effective without assessing re-identification risk.
+11. Define backup, restoration, integrity verification, and recovery expectations according to data criticality and approved business requirements. A backup is not proven usable until restoration has been tested.
+12. Include data ownership, quality, access, retention, lineage, migration, and disposal evidence in relevant acceptance and handover criteria. Escalate unresolved material data risks rather than treating them as routine documentation gaps.
+
 ## 11. Change management and approvals
 
 Obtain explicit approval before:
@@ -247,6 +262,19 @@ Obtain explicit approval before:
 - Merging or deploying changes when authorization has not already been given.
 
 Routine, reversible implementation details within an agreed task may proceed without repeated approval.
+
+### 11.1 Legal, regulatory, and compliance management
+
+1. Identify legal, regulatory, contractual, licensing, industry-standard, and organizational obligations that materially apply to the project, product, data, suppliers, and operating jurisdictions. Do not assume a generic checklist establishes applicability.
+2. Maintain a proportionate obligations register or equivalent canonical record. For each material obligation, record its source and version/date, applicability rationale, affected scope, accountable human owner, required controls, evidence, review trigger, and current status.
+3. Obtain qualified legal, compliance, privacy, security, or other specialist advice when interpretation or applicability is uncertain or consequential. The AI may identify issues and prepare analysis but must not present itself as legal counsel or make binding compliance determinations.
+4. Translate applicable obligations into traceable requirements, design constraints, operational controls, supplier terms, tests, documentation, and acceptance evidence. Link them to the requirements traceability process in Section 15.13.
+5. Assess compliance impact when entering a new market or jurisdiction, changing data use or processing, introducing a supplier or AI capability, changing product functionality, or materially altering the operating model.
+6. Maintain evidence of control design and operation proportionate to the obligation, such as approvals, assessments, training, access reviews, test results, audit logs, contracts, and incident records. Protect evidence according to confidentiality and retention requirements.
+7. Monitor relevant changes to laws, regulations, standards, contracts, licenses, and organizational policies through authoritative sources or designated owners. Record the assessment, affected requirements, implementation plan, and due dates; do not silently assume old interpretations remain valid.
+8. Record non-compliance, suspected breaches, exceptions, and control failures with severity, scope, impact, owner, containment, corrective action, and verification. Escalate promptly through authorized channels, preserving evidence and applicable reporting timelines.
+9. Do not claim that a project, product, supplier, or AI system is legally compliant or certified without current, sufficient evidence and the required competent assessment. Distinguish internal checks from independent audit, certification, and regulatory approval.
+10. Obtain explicit human approval for compliance exceptions and residual risk from the authority designated by applicable policy. The AI must not waive legal obligations, approve its own compliance, or make unauthorized external representations.
 
 ## 12. Living rules: how this guide evolves
 
@@ -330,6 +358,8 @@ Use fit-for-purpose project management practices. Apply the level of process tha
 12. Do not accept material residual risk on behalf of the project owner. Obtain an explicit, documented decision from the authorized human risk owner, including rationale, conditions, compensating controls, and reassessment/expiry date.
 
 ### 15.5 Change control and stakeholder communication
+
+This section governs assessment and communication of proposed changes. Section 15.10 defines the controlled baseline, approval states, and formal update procedure; use both together without creating a second change-approval process.
 
 1. Evaluate significant change requests against the agreed baseline for scope, schedule, cost, quality, risk, and dependencies.
 2. Record the decision, rationale, approver when required, and resulting updates to requirements, tasks, milestones, and documentation.
@@ -502,6 +532,18 @@ Use fit-for-purpose project management practices. Apply the level of process tha
 8. Keep third-party components and services inventoried. Verify versions, provenance, licenses, support status, known vulnerabilities, and update/retirement plans under the project's dependency and security rules.
 9. Obtain required human approval before purchases, subscriptions, contract changes, sharing restricted data, granting material access, or accepting supplier risk. Never incur spending or create external commitments beyond delegated authority.
 
+### 15.21 Benefits realization management
+
+1. Define intended benefits and outcomes early enough to influence scope and design. Distinguish outputs (what is delivered), outcomes (what changes), and benefits (the measurable value resulting from those changes).
+2. For each material expected benefit, record a clear description, beneficiary, accountable benefit owner, baseline, measure and data source, target or expected direction, assumptions, dependencies, expected realization period, and review date where reasonably established.
+3. Use measurable indicators where meaningful, but do not invent numerical targets or claim causation without evidence. Record uncertainty, external influences, attribution limits, and qualitative evidence where quantitative measurement is not appropriate.
+4. Link benefits to the North Star, requirements, scope, and approved business case or equivalent rationale. Reassess priorities when evidence indicates expected benefits no longer justify cost, risk, or opportunity cost.
+5. Identify the operational, adoption, training, process, data, and organizational changes required for benefits to occur. Delivery of a technical feature alone does not prove its intended benefit has been realized.
+6. Assign responsibility for measuring and reviewing benefits after delivery, including the receiving operational or business owner. Define proportionate post-release or post-closure review points and ensure the owner has access to required data.
+7. Compare realized results with the baseline and expectations. Record benefits achieved, partially achieved, delayed, not achieved, or no longer applicable, together with evidence, contributing factors, and lessons.
+8. Where expected benefits are not materializing, identify corrective options such as adoption improvements, process changes, further investment, scope adjustment, or retirement. Decisions involving material cost, scope, or commitments require the appropriate human approval.
+9. Preserve benefits measures and review outcomes in the project's canonical records. Feed verified learning into future prioritization and continuous improvement; do not report projected benefits as realized results.
+
 ### 15.21 Project and phase closure
 
 1. Plan closure and transition from the outset, including acceptance authority, completion evidence, operational ownership, records, contracts, resources, and outstanding obligations.
@@ -545,6 +587,8 @@ CI/CD means Continuous Integration and Continuous Delivery or Deployment. Implem
 
 ### 16.3 Continuous Delivery and deployment
 
+This section governs delivery pipeline behavior and deployment execution. Section 16.4 defines environment and operational-readiness expectations; Section 16.6 defines the release plan, release decision points, and rollback/forward-recovery controls. Keep these responsibilities linked but distinct.
+
 1. Separate build, test, package, and deployment responsibilities into understandable stages.
 2. Build an artifact once and promote the same verified artifact across environments where the platform allows it; do not silently rebuild different binaries for production.
 3. Keep development, test/staging, and production configuration separate. Inject environment-specific configuration securely at deployment time.
@@ -558,11 +602,13 @@ CI/CD means Continuous Integration and Continuous Delivery or Deployment. Implem
 
 ### 16.4 Environments, releases, and operational readiness
 
+This section covers environment integrity and readiness to operate. Detailed release authorization, entry criteria, rollout, and rollback controls are in Section 16.6; observability design is in Section 16.7; incident response is in Section 16.8; and continuity/recovery planning is in Section 16.9. Do not duplicate those procedures.
+
 1. Keep environment creation and configuration repeatable; use Infrastructure as Code when appropriate to the project.
 2. Avoid manual configuration drift. Document unavoidable manual steps and move repeatable steps into reviewed automation when practical.
 3. Define release criteria, versioning, release notes, migration requirements, and communication needs before significant releases.
 4. Verify backups and recovery procedures before high-impact data or infrastructure changes.
-5. Ensure observability is proportionate to the service: useful logs, metrics, traces, alerts, and ownership for operationally important systems.
+5. Ensure the service meets the observability requirements in Section 16.7 before operational handover; do not create a separate or conflicting telemetry standard here.
 6. After a failed release or incident, prioritize service restoration, preserve evidence, communicate impact, and document corrective/preventive actions without blame.
 7. Do not run production deployments, destructive infrastructure changes, or data migrations without the authorization required by Section 11.
 
@@ -632,6 +678,21 @@ CI/CD means Continuous Integration and Continuous Delivery or Deployment. Implem
 9. Review continuity assumptions, contact paths, dependencies, and recovery evidence at a cadence appropriate to service criticality and after incidents or significant architecture/provider changes.
 10. Do not claim business continuity or disaster recovery readiness without current, observed test evidence. Report untested scenarios, unmet objectives, residual risks, and the human owner responsible for accepting them.
 
+### 16.10 Service management and lifecycle
+
+1. Identify each material service or operational product, its business and technical owner, users, criticality, supported capabilities, dependencies, service boundaries, and lifecycle state. Make service ownership explicit before operational handover.
+2. Define a proportionate service model covering support channels, service hours, severity levels, response/escalation paths, responsibilities, and communication expectations. Distinguish internal support targets from contractual SLAs and owner-approved SLOs.
+3. Establish operational procedures for service requests, access requests, standard changes, incidents, problems, maintenance, and user communications. Link to canonical workflows in Sections 11, 16.6, and 16.8 rather than creating competing approval paths.
+4. Maintain service documentation, runbooks, dependency maps, configuration/asset records, support contacts, known errors, and recovery procedures. Ensure operators can access current information and know who can authorize consequential actions.
+5. Plan capacity and performance against observed demand, growth assumptions, critical workloads, and service objectives. Monitor trends and constraints; capacity changes that incur material cost or alter commitments require the appropriate approval.
+6. Manage recurring or systemic incidents through problem management: identify contributing causes, assess recurrence and impact, define corrective/preventive actions, assign owners, and verify effectiveness. Do not treat repeated incident workarounds as permanent resolution.
+7. Schedule maintenance, patching, upgrades, vulnerability remediation, and dependency lifecycle reviews according to risk and support status. Communicate material service impacts and verify recovery after maintenance.
+8. Define service continuity, backup, recovery, and operational resilience in coordination with Section 16.9. Ensure dependencies and suppliers are included in recovery assumptions and exercises where relevant.
+9. Establish service acceptance criteria before handover, including ownership, monitoring, alerting, support readiness, access, documentation, backup/recovery, security controls, and unresolved-risk disposition. A deployment is not operational acceptance.
+10. Review service health and user experience using actionable operational and outcome measures. Use incidents, requests, feedback, availability, reliability, performance, cost, and capacity evidence to guide improvements.
+11. Plan end-of-life and retirement for services and components. Address user/stakeholder notice, migration or replacement, data export/retention/deletion, contract and license termination, credential/access revocation, dependency cleanup, records preservation, and verified shutdown.
+12. Do not claim a service is supported, operationally ready, recovered, or retired until required ownership, controls, and verification evidence exist. Record exceptions and residual obligations with an accountable human owner.
+
 ## 17. Metrics and continuous improvement
 
 1. Use metrics to support decisions and learning, not to rank individuals or encourage gaming.
@@ -687,6 +748,8 @@ Harness engineering means deliberately designing the environment, instructions, 
 6. Separate disposable development/test environments from shared and production environments. Use synthetic or appropriately sanitized data in agent tasks.
 
 ### 19.2 Guardrails, permissions, and safe execution
+
+This section defines execution-environment and agent-tooling controls. Section 19.5 governs the broader lifecycle and risk management of AI use cases, including AI embedded in products. Apply both: this section controls what an agent can access or do; Section 19.5 controls whether and under what conditions an AI use case may be adopted and operated.
 
 1. Give agents only the tools, data, network access, and permissions required for the assigned task; use least privilege by default.
 2. Require explicit human approval for high-impact or irreversible actions, including production changes, destructive data operations, permission changes, external publication, and material spending.
