@@ -68,6 +68,10 @@ Document required environment variables in `.env.example` (with placeholder valu
 
 Update this section to describe the actual folders and important files.
 
+## Starting with any technology stack
+
+This repository intentionally contains no mandatory language, framework, runtime, database, or CI provider. Start with the [New Project Setup Checklist](docs/PROJECT_SETUP.md), then use the [Stack Bootstrap Playbook](docs/playbooks/STACK_BOOTSTRAP.md) to discover requirements, evaluate options, and establish a verified project-specific toolchain. The [Stack Profile Catalog](docs/playbooks/STACK_PROFILE_CATALOG.md) provides optional domain-oriented guidance; it does not install or activate any stack.
+
 ## Engineering Controls
 
 Use [docs/ENGINEERING_CONTROLS.md](docs/ENGINEERING_CONTROLS.md) to establish a proportionate control profile and map requirements to implementation, ownership, verification, and evidence. It is a starter workbook, not a compliance certification.
