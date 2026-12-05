@@ -1,6 +1,6 @@
 # New Project Setup Checklist
 
-Use this checklist after cloning this repository to start a new project.
+Use this checklist after creating a new repository from this template and cloning that new repository locally.
 
 ## 1. Create the project repository
 
@@ -18,14 +18,20 @@ Use this checklist after cloning this repository to start a new project.
 - [ ] Define initial scope and acceptance criteria.
 - [ ] Identify constraints, risks, and external dependencies.
 
-## 3. Select the technology stack
+## 3. Discover and select the technology stack
 
-- [ ] Select language, runtime, framework, and package manager.
+- [ ] Follow the technology-neutral process in [the Stack Bootstrap Playbook](playbooks/STACK_BOOTSTRAP.md).
+- [ ] Review the [Stack Profile Catalog](playbooks/STACK_PROFILE_CATALOG.md) for relevant domain guidance; treat profiles as optional references, not preselected implementations.
+- [ ] Record requirements, constraints, evaluation criteria, alternatives, risks, and the rationale for the selected approach.
+- [ ] Select only the technology layers the project actually needs; explicitly record categories that are not applicable.
+
+- [ ] Select language, runtime, framework, and package manager only where the project needs them.
 - [ ] Select storage/database technologies if needed.
 - [ ] Define supported versions.
 - [ ] Record the decisions in `docs/ARCHITECTURE.md`.
-- [ ] Add stack-specific ignore rules and verified setup commands.
+- [ ] Add stack-specific ignore rules and verified setup commands; validate setup from a clean checkout.
 - [ ] Add only the dependencies the project actually needs.
+- [ ] Activate only relevant stack-specific tools, examples, and CI checks; do not enable unrelated profile material.
 
 ## 4. Configure the repository
 
