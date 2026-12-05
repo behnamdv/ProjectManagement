@@ -20,6 +20,16 @@
 
 ## 2. Mandatory project onboarding
 
+### 2.1 Documentation and engineering-control architecture
+
+1. Organize engineering knowledge into distinct layers so that principles, mandatory standards, practical playbooks, automated controls, and verification evidence are easy to find and do not compete as duplicate sources of truth.
+2. Use **principles** to explain enduring intent; **standards** to state mandatory, testable expectations; **playbooks** to provide task-specific procedures and examples; **automation and guardrails** to enforce repeatable checks; and **evidence records** to demonstrate what was actually verified.
+3. Keep this guide focused on durable, project-wide AI and engineering rules. Put project-specific choices, stack-specific commands, runbooks, and detailed procedures in the appropriate project documents or scoped instruction files.
+4. Give each rule or procedure one canonical home. Other documents should link to it or summarize only what their audience needs; avoid copying full requirements into multiple files.
+5. For each new project, identify which layers and artifacts are needed, their owners, and where the canonical records live. A small project may combine layers in a few files; a larger or regulated project may need separate standards, playbooks, control records, and evidence repositories.
+6. Treat templates and examples as starting points, not proof that a control has been configured, executed, or passed. Clearly label placeholders, planned controls, and verified controls differently.
+
+
 At the beginning of work in a repository:
 
 1. Inspect the repository status, current branch, recent history, and top-level structure.
@@ -153,6 +163,17 @@ For every project, evaluate the following categories and implement all that are 
 9. After deployment, run appropriate smoke, health, and critical-path checks and verify the observed service state before reporting success.
 10. Update the test strategy and regression suite when requirements, architecture, dependencies, data models, or known failure modes change.
 
+
+### 6.5 Engineering compliance and evidence mapping
+
+1. Maintain a project-level engineering control/compliance matrix for substantial projects and whenever the owner, contract, regulation, safety profile, or delivery context requires traceable assurance. Use `docs/ENGINEERING_CONTROLS.md` in this template as the starting point.
+2. Map each applicable requirement or control objective to its canonical source, applicability, risk/criticality, implementation mechanism, accountable owner, verification method, evidence location, status, and any approved exception.
+3. Use explicit statuses such as **not assessed**, **applicable / not implemented**, **implemented / not verified**, **verified**, **not applicable** (with rationale), and **exception approved**. Do not equate documented intent or configured automation with verified effectiveness.
+4. Link requirements to acceptance criteria, implementation/work items, tests or other checks, and delivery evidence where relevant. Keep the matrix navigational and concise; detailed procedures and test results belong in their canonical records.
+5. Review the matrix at project initiation, meaningful architecture or scope changes, release readiness, and closure. Reassess applicability when risks, users, data, suppliers, or deployment context change.
+6. Record evidence with enough context to reproduce or independently inspect the result: source revision, check/tool and version, date, environment, scope, outcome, and report/location as applicable. Protect evidence containing secrets, personal data, or sensitive operational details.
+7. Assign an owner and target date to material gaps. Escalate critical gaps before the affected work or release proceeds. Exceptions require authorized human approval, rationale, compensating controls, scope, expiry/review date, and an evidence trail; an AI agent cannot approve its own exception or accept residual risk.
+8. Never claim compliance, certification, or complete control coverage solely because a matrix is populated. State the assessed scope, exclusions, evidence quality, unresolved gaps, and limitations; obtain qualified review where legal or regulatory interpretation is required.
 
 ## 7. Git and GitHub workflow
 
@@ -544,7 +565,7 @@ This section governs assessment and communication of proposed changes. Section 1
 8. Where expected benefits are not materializing, identify corrective options such as adoption improvements, process changes, further investment, scope adjustment, or retirement. Decisions involving material cost, scope, or commitments require the appropriate human approval.
 9. Preserve benefits measures and review outcomes in the project's canonical records. Feed verified learning into future prioritization and continuous improvement; do not report projected benefits as realized results.
 
-### 15.21 Project and phase closure
+### 15.22 Project and phase closure
 
 1. Plan closure and transition from the outset, including acceptance authority, completion evidence, operational ownership, records, contracts, resources, and outstanding obligations.
 2. Confirm that agreed deliverables and acceptance criteria have been met. Obtain formal acceptance from the authorized customer, sponsor, product owner, or receiving authority where required; record any conditional acceptance and its limitations.
@@ -692,6 +713,16 @@ This section covers environment integrity and readiness to operate. Detailed rel
 10. Review service health and user experience using actionable operational and outcome measures. Use incidents, requests, feedback, availability, reliability, performance, cost, and capacity evidence to guide improvements.
 11. Plan end-of-life and retirement for services and components. Address user/stakeholder notice, migration or replacement, data export/retention/deletion, contract and license termination, credential/access revocation, dependency cleanup, records preservation, and verified shutdown.
 12. Do not claim a service is supported, operationally ready, recovered, or retired until required ownership, controls, and verification evidence exist. Record exceptions and residual obligations with an accountable human owner.
+
+### 16.11 Risk-based automation profiles and stack bootstrap
+
+1. After selecting the actual technology stack, define a minimum automated validation profile for that project. At a minimum, assess reproducible setup/build, formatting, linting or static analysis, relevant tests, dependency and secret checks, and artifact validation; add type checks, API/contract checks, accessibility, performance, container, infrastructure, or policy checks when relevant.
+2. Implement the selected checks in the project's actual CI platform and document their exact local and CI commands. Do not add a generic workflow that assumes a language, package manager, directory layout, or test command that the project has not selected.
+3. Make required checks visible, reproducible, and enforceable on the appropriate branches or pull requests. Configure branch protection/rulesets where supported and authorized; a workflow file alone does not prove that a repository requires the workflow to pass.
+4. Keep a clear distinction between required gates, advisory checks, and optional developer conveniences. Required-gate failures must block integration or release according to the approved policy; advisory findings must remain visible and owned.
+5. Verify the pipeline from a clean checkout or equivalent reproducible environment. Test workflow changes, permissions, path filters, secrets handling, caching, artifact provenance, and failure behavior before relying on them.
+6. Start with a small, fast baseline and add checks incrementally according to risk, defect history, and project needs. Avoid excessive gates that create noise, long feedback cycles, or false confidence.
+7. Record any check that is unavailable, deferred, or intentionally omitted, including rationale, risk, owner, and the condition for reconsideration. Do not represent an unconfigured placeholder as an implemented control.
 
 ## 17. Metrics and continuous improvement
 
