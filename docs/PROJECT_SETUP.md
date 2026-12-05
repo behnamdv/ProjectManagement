@@ -33,7 +33,9 @@ Use this checklist after cloning this repository to start a new project.
 - [ ] Update `CONTRIBUTING.md` with actual development commands.
 - [ ] Add `.env.example` with placeholder values only, if configuration is needed.
 - [ ] Configure GitHub branch protection/rulesets as appropriate.
-- [ ] Add CI checks for the selected stack.
+- [ ] Select a risk-based control profile and initialize `docs/ENGINEERING_CONTROLS.md` with applicable requirements, owners, verification methods, evidence locations, and known gaps.
+- [ ] Add CI checks for the selected stack; make required checks enforceable through branch protection/rulesets where supported and authorized.
+- [ ] Add only stack-appropriate automation (format, lint, type/static analysis, tests, build, dependency/secret checks, and other risk-driven gates); document actual commands and verify them from a clean checkout.
 - [ ] Configure Issue labels, milestones, and project board if useful.
 - [ ] Choose and add a license; do not assume one.
 
@@ -42,14 +44,16 @@ Use this checklist after cloning this repository to start a new project.
 - [ ] Define formatting and linting.
 - [ ] Define type checking or static analysis where applicable.
 - [ ] Add tests and document how to run them.
-- [ ] Define code review expectations.
+- [ ] Define code review expectations and identify required independent/specialist review for elevated or critical risks.
+- [ ] Identify applicable API governance, software supply-chain, accessibility, architecture fitness, data governance, AI governance, and cost-management controls; record applicability or rationale for exclusion in the control matrix.
 - [ ] Review security, privacy, dependency, and secret-handling practices.
 
 ## 6. First delivery
 
 - [ ] Create a small, end-to-end vertical slice.
 - [ ] Verify setup from a clean clone.
-- [ ] Run all available checks and record actual results.
+- [ ] Run all available checks and record actual results and evidence in the control matrix or linked reports.
+- [ ] Verify required CI gates, repository protections, and exception handling; distinguish configured checks from checks proven to run and block as intended.
 - [ ] Open a Pull Request and review the diff.
 - [ ] Update the README and changelog.
 
