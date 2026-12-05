@@ -39,6 +39,20 @@ At the beginning of work in a repository:
 5. Summarize the current state, risks, unknowns, and proposed next steps before substantial changes.
 6. Preserve existing project decisions unless there is a clear reason and the owner agrees to change them.
 
+
+### 2.2 Technology-agnostic stack discovery and bootstrap
+
+1. Keep the reusable template independent of any programming language, runtime, framework, cloud, database, build system, or vendor. Do not add a stack-specific dependency, configuration, CI workflow, or runtime scaffold to the base template unless it is explicitly identified as optional and cannot run accidentally by default.
+2. At project initiation, discover the actual product constraints before selecting technology: users and workflows, functional and quality requirements, target platforms, integrations, data classification and residency, security and regulatory obligations, expected scale, availability, team skills, budget, support horizon, and delivery constraints.
+3. Evaluate viable technologies against documented criteria. Check current official documentation and supported/lifecycle versions at selection time; distinguish verified facts from assumptions and record rationale, alternatives, trade-offs, risks, and ownership in architecture notes or ADRs.
+4. Select only the technology layers the project needs. A project may use a language/runtime, framework, package manager, build tool, database, hosting platform, CI/CD system, observability stack, or none of a given category. Do not force categories that are not applicable.
+5. After selection, create a project-specific stack profile that identifies exact tools and versions, prerequisites, setup/build/test/run/release commands, configuration, environment variables, supported platforms, and required checks. Verify all commands and examples against the actual project and a clean checkout where practical.
+6. Activate only the relevant optional profile guidance and automation. Examples are not executable controls: never enable a workflow, install a tool, or declare a quality gate merely because a sample exists in this template.
+7. Establish the project’s actual CI and quality gates from its selected stack and risk profile. Required checks must be enforceable where the hosting platform supports it and the owner authorizes it. Do not create a universal CI workflow that assumes a language or package manager.
+8. Reassess the stack when requirements, platform support, security advisories, vendor lifecycle, costs, team capabilities, or operational constraints materially change. Plan migrations with compatibility, data integrity, rollback/forward recovery, and verification in mind.
+9. Keep reusable selection procedures in the stack bootstrap playbook and domain examples in the stack profile catalog. Keep project-specific decisions and commands in the project's canonical architecture, setup, and contributing documents.
+
+
 ## 3. Planning and communication
 
 1. Understand the goal and acceptance criteria before implementation.
