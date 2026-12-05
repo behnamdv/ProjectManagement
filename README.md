@@ -68,6 +68,10 @@ Document required environment variables in `.env.example` (with placeholder valu
 
 Update this section to describe the actual folders and important files.
 
+## Engineering Controls
+
+Use [docs/ENGINEERING_CONTROLS.md](docs/ENGINEERING_CONTROLS.md) to establish a proportionate control profile and map requirements to implementation, ownership, verification, and evidence. It is a starter workbook, not a compliance certification.
+
 ## Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and [AI_GUIDE.md](AI_GUIDE.md) for AI engineering rules.
