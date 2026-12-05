@@ -43,6 +43,10 @@ A Pull Request should include:
 
 Keep PRs focused. Do not merge or deploy without the required approval.
 
+## Code ownership
+
+The file [`.github/CODEOWNERS.example`](.github/CODEOWNERS.example) is an inactive starter example. After the project owner assigns real GitHub users or teams, copy it to `.github/CODEOWNERS`, replace all placeholders, and verify owner access. Never activate placeholder handles. GitHub does not enforce the example file.
+
 ## Quality checks
 
 Use the commands documented by the project. Add the real lint, format, type-check, build, and test commands here when the stack is selected. Do not invent commands or report checks that were not run.
