@@ -1,12 +1,13 @@
-# Example only — this file is NOT enforced by GitHub.
-# To activate code ownership, copy this file to .github/CODEOWNERS,
-# replace every placeholder with a real GitHub user or team, and verify
-# that each owner has the required repository access.
-#
-# Example patterns (uncomment only after assigning real owners):
-# *                  @OWNER_OR_TEAM
+# Optional CODEOWNERS pattern examples
+
+The active `.github/CODEOWNERS` file currently assigns `@behnamdv` as the default owner for all repository files.
+
+Use these examples only when additional path-specific owners have been explicitly assigned and their repository access has been verified. More specific patterns can supplement the default rule.
+
+```text
 # /docs/             @DOCUMENTATION_OWNER
 # /.github/          @REPOSITORY_MAINTAINER
 # /scripts/          @ENGINEERING_OWNER
-#
-# Do not leave placeholder handles in an active CODEOWNERS file.
+```
+
+Do not uncomment placeholder handles or add unverified owners.
