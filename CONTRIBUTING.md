@@ -45,7 +45,7 @@ Keep PRs focused. Do not merge or deploy without the required approval.
 
 ## Code ownership
 
-The file [`.github/CODEOWNERS.example`](.github/CODEOWNERS.example) is an inactive starter example. After the project owner assigns real GitHub users or teams, copy it to `.github/CODEOWNERS`, replace all placeholders, and verify owner access. Never activate placeholder handles. GitHub does not enforce the example file.
+The active [`.github/CODEOWNERS`](.github/CODEOWNERS) file assigns `@behnamdv` as the default owner for every file in this repository. Keep this rule aligned with the repository owner's explicit ownership decision. Add narrower path-specific owners only after the relevant GitHub users or teams are confirmed and have the required repository access. The `.github/CODEOWNERS.example` file is an optional reference for future path-specific ownership patterns; it is not enforced by GitHub.
 
 ## Quality checks
 
