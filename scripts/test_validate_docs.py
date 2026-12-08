@@ -49,6 +49,23 @@ class DocumentationValidatorTests(unittest.TestCase):
         _, errors = visible_lines(source)
         self.assertTrue(any("unclosed fenced code block" in e for e in errors))
 
+    def test_reference_style_link_is_validated(self) -> None:
+        self.write("docs/guide.md", "# Guide\n")
+        source = self.write(
+            "README.md",
+            "[Guide][project-guide]\n\n[project-guide]: docs/guide.md\n",
+        )
+        self.assertEqual(validate_links([source], self.root), [])
+
+    def test_undefined_reference_style_link_is_reported(self) -> None:
+        source = self.write("README.md", "[Guide][missing-guide]\n")
+        self.assertTrue(any("undefined Markdown link reference" in e for e in validate_links([source], self.root)))
+
+    def test_nested_parentheses_in_angle_bracket_link(self) -> None:
+        self.write("docs/guide (draft).md", "# Guide\n")
+        source = self.write("README.md", "[Guide](<docs/guide (draft).md>)\n")
+        self.assertEqual(validate_links([source], self.root), [])
+
     def test_external_links_are_not_checked(self) -> None:
         source = self.write("README.md", "[External](https://example.com/path)\n")
         self.assertEqual(validate_links([source], self.root), [])
