@@ -38,7 +38,10 @@ Use this checklist after creating a new repository from this template and clonin
 - [ ] Update `README.md` with real project information.
 - [ ] Update `CONTRIBUTING.md` with actual development commands.
 - [ ] Add `.env.example` with placeholder values only, if configuration is needed.
-- [ ] Configure GitHub branch protection/rulesets as appropriate.
+- [ ] Configure GitHub branch protection/rulesets as appropriate; verify actual PR blocking behavior and required status-check names, not only that protection is enabled.
+- [ ] Replace the template's default `.github/CODEOWNERS` entry with confirmed owners for the new repository; do not retain the template owner's handle by accident.
+- [ ] Review repository security settings, including private vulnerability reporting, secret scanning/push protection, Dependabot, and code scanning where available and applicable. Record unavailable or unverified settings honestly.
+- [ ] Initialize or update `docs/REPOSITORY_ASSURANCE.md` with the new repository's observed settings, revision, evidence, exclusions, and follow-up actions.
 - [ ] Select a risk-based control profile and initialize `docs/ENGINEERING_CONTROLS.md` with applicable requirements, owners, verification methods, evidence locations, and known gaps.
 - [ ] Add CI checks for the selected stack; make required checks enforceable through branch protection/rulesets where supported and authorized.
 - [ ] Add only stack-appropriate automation (format, lint, type/static analysis, tests, build, dependency/secret checks, and other risk-driven gates); document actual commands and verify them from a clean checkout.
@@ -51,6 +54,9 @@ Use this checklist after creating a new repository from this template and clonin
 - [ ] Define type checking or static analysis where applicable.
 - [ ] Add tests and document how to run them.
 - [ ] Define code review expectations and identify required independent/specialist review for elevated or critical risks.
+- [ ] Use [the Quality Assurance and Evidence Standard](QUALITY_ASSURANCE.md) to map material rules to applicability, acceptance criteria, enforcement, verification, and durable evidence.
+- [ ] Use [the Policy Conflict Resolution Protocol](POLICY_CONFLICT_RESOLUTION.md) to define precedence, stop-work, escalation, and exception handling.
+- [ ] Copy [the ADR template](decisions/ADR_TEMPLATE.md) for material architecture decisions and record human approval explicitly.
 - [ ] Identify applicable API governance, software supply-chain, accessibility, architecture fitness, data governance, AI governance, and cost-management controls; record applicability or rationale for exclusion in the control matrix.
 - [ ] Review security, privacy, dependency, and secret-handling practices.
 
@@ -60,6 +66,7 @@ Use this checklist after creating a new repository from this template and clonin
 - [ ] Verify setup from a clean clone.
 - [ ] Run all available checks and record actual results and evidence in the control matrix or linked reports.
 - [ ] Verify required CI gates, repository protections, and exception handling; distinguish configured checks from checks proven to run and block as intended.
+- [ ] Test both passing and failing PR check behavior in a safe test PR; confirm a failed required check actually blocks merging.
 - [ ] Open a Pull Request and review the diff.
 - [ ] Update the README and changelog.
 
