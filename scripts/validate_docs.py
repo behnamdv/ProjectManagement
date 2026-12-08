@@ -18,7 +18,9 @@ REQUIRED_FILES = (
 )
 FENCE = re.compile(r"^\s{0,3}(" + re.escape(chr(96)) + r"{3,}|~{3,})")
 HEADING = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
-LINK = re.compile(r"""!?\[[^\]]*\]\((<[^>]+>|(?:\\.|[^)\s])+)(?:\s+(?:"[^"]*"|'[^']*'))?\)""")
+LINK = re.compile(r"""!?\\[[^\\]]*\\]\\((<[^>]+>|(?:\\\\.|[^)\\s]|\\([^)]*\\))+)(?:\\s+(?:"[^"]*"|'[^']*'))?\\)""")
+REFERENCE_DEFINITION = re.compile(r"""^\\s{0,3}\\[([^\\]]+)\\]:\\s*(?:<([^>]+)>|(\\S+))""")
+REFERENCE_USE = re.compile(r"""!?\\[[^\\]]*\\]\\[([^\\]]*)\\]""")
 INLINE_CODE = re.compile(re.escape(chr(96)) + r"+[^" + re.escape(chr(96)) + r"]*" + re.escape(chr(96)) + r"+")
 
 
@@ -107,10 +109,28 @@ def validate_links(files: list[Path], root: Path = ROOT) -> list[str]:
         lines, fence_errors = visible_lines(source)
         errors.extend(fence_errors)
         source_anchors: set[str] | None = None
+        references: dict[str, str] = {}
+        for _, original_line in lines:
+            definition = REFERENCE_DEFINITION.match(original_line)
+            if definition:
+                references[definition.group(1).strip().casefold()] = (
+                    definition.group(2) or definition.group(3)
+                ).strip()
         for line_number, original_line in lines:
             line = INLINE_CODE.sub("", original_line)
-            for match in LINK.finditer(line):
-                target = match.group(1)
+            targets = [match.group(1) for match in LINK.finditer(line)]
+            for match in REFERENCE_USE.finditer(line):
+                label = (match.group(1) or "").strip().casefold()
+                if not label:
+                    continue
+                if label not in references:
+                    errors.append(
+                        f"{source.relative_to(resolved_root)}:{line_number}: "
+                        f"undefined Markdown link reference: [{label}]"
+                    )
+                else:
+                    targets.append(references[label])
+            for target in targets:
                 if target.startswith("<") and target.endswith(">"):
                     target = target[1:-1]
                 target = target.strip()
