@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_FILES = (
-    "AI_GUIDE.md", "AGENTS.md", "README.md", "CONTRIBUTING.md", "SECURITY.md",
+    "AI_GUIDE.md", "AGENTS.md", "README.md", "CONTRIBUTING.md", "SECURITY.md",\n    "docs/PROJECT_AI_RULES_TEMPLATE.md",
     "docs/ARCHITECTURE.md", "docs/ENGINEERING_CONTROLS.md", "docs/PROJECT_SETUP.md",
     "docs/QUALITY_ASSURANCE.md", "docs/POLICY_CONFLICT_RESOLUTION.md",
     "docs/REPOSITORY_ASSURANCE.md", "docs/QUALITY_SCORECARD.md", "docs/decisions/ADR_TEMPLATE.md",
