@@ -10,7 +10,7 @@ Sie bietet Teams und KI-Coding-Agenten einen gemeinsamen Rahmen, um Aufgaben zu 
 
 - [English](README.md) · [فارسی](README.fa.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md)
 
-## Welches Problem löst die Vorlage?
+## Verbindliches KI-Onboarding\n\n**Für den KI-gestützten Workflow ist ein KI-Assistent oder Coding-Agent erforderlich, der Repository-Dateien lesen kann.** Vor der Implementierung muss der Agent AI_GUIDE.md und relevante Dokumentation lesen, das Repository untersuchen und mit dem Projektverantwortlichen Anforderungen und gewünschte Funktionen klären. Anschließend erstellt er die ausgefüllte PROJECT_AI_RULES.md im Stammverzeichnis auf Grundlage der [Vorlage für projektspezifische KI-Regeln](docs/PROJECT_AI_RULES_TEMPLATE.md). Danach sind beide Dateien vor jeder wesentlichen Arbeit verbindlich. Das Repository kann einen externen KI-Dienst technisch nicht zur Verbindung oder Befolgung zwingen; der Agent muss Repository-Anweisungen unterstützen.\n\n## Welches Problem löst die Vorlage?
 
 In Softwareprojekten bleiben Ziele oft in Chats, Entscheidungen werden nicht dokumentiert, Verantwortlichkeiten sind unklar und Tests oder Qualitätsnachweise fehlen. KI-Werkzeuge können außerdem Änderungen vornehmen, ohne den nötigen Projektkontext zu kennen.
 
