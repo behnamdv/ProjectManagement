@@ -2,6 +2,8 @@
 
 > **Template version: 1.0.0** · **Release: December 2026** · [Release notes](docs/releases/v1.0.0.md)
 
+> **Template version: 1.0.0** · **Release: December 2026** · [Release notes](docs/releases/v1.0.0.md)
+
 **Starten Sie Ihr nächstes Softwareprojekt mit einem klaren Plan statt verstreuter Notizen und unklaren Zuständigkeiten.** ProjectManagement ist eine wiederverwendbare, technologieunabhängige GitHub-Vorlage für Softwareprojektmanagement, Softwareentwicklung, Projektplanung und -lieferung, Qualitätssicherung, Sicherheitspraktiken, technische Dokumentation und KI-gestützte Entwicklung.
 
 Sie bietet Teams und KI-Coding-Agenten einen gemeinsamen Rahmen, um Aufgaben zu planen, Entscheidungen festzuhalten, Risiken zu steuern und Ergebnisse anhand nachvollziehbarer Nachweise zu überprüfen.
