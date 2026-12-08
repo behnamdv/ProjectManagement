@@ -13,7 +13,7 @@ REQUIRED_FILES = (
     "AI_GUIDE.md", "AGENTS.md", "README.md", "CONTRIBUTING.md", "SECURITY.md",
     "docs/ARCHITECTURE.md", "docs/ENGINEERING_CONTROLS.md", "docs/PROJECT_SETUP.md",
     "docs/QUALITY_ASSURANCE.md", "docs/POLICY_CONFLICT_RESOLUTION.md",
-    "docs/REPOSITORY_ASSURANCE.md", "docs/decisions/ADR_TEMPLATE.md",
+    "docs/REPOSITORY_ASSURANCE.md", "docs/QUALITY_SCORECARD.md", "docs/decisions/ADR_TEMPLATE.md",
     "docs/playbooks/STACK_BOOTSTRAP.md", "docs/playbooks/STACK_PROFILE_CATALOG.md",
 )
 FENCE = re.compile(r"^\s{0,3}(" + re.escape(chr(96)) + r"{3,}|~{3,})")

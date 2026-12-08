@@ -8,7 +8,7 @@ This project may follow the Keep a Changelog format. Dates use YYYY-MM-DD.
 
 ### Added
 
-- Evidence-based quality assurance, policy conflict resolution, repository assurance, and ADR template guidance.
+- Evidence-based quality assurance, a scored quality assessment with explicit unverified gaps, policy conflict resolution, repository assurance, and ADR template guidance.
 
 ### Changed
 

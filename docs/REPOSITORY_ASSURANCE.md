@@ -7,7 +7,9 @@
 - **Repository:** https://github.com/behnamdv/ProjectManagement
 - **Default branch:** main
 - **Assessment date:** 2026-12-08
-- **Assessed revision:** 6baf420c20de0c288fa223947d11b52030ad7707
+- **Baseline revision:** 6baf420c20de0c288fa223947d11b52030ad7707
+- **Post-improvement revision:** cde806748f7a9356b5525293e9ebbf0f11da4cd0
+- **Improvement PR:** [#1](https://github.com/behnamdv/ProjectManagement/pull/1)
 - **Assessor:** AI-assisted repository review; owner remains accountable for decisions.
 - **Scope:** public repository metadata, default-branch protection summary, required status-check metadata, repository tree, CODEOWNERS, workflow definition, and recent Actions runs.
 - **Exclusions:** full GitHub branch-protection details were not readable through the available integration; repository security-setting state and private vulnerability reporting were not verified; no exhaustive secret/history audit or independent penetration test was performed.
@@ -20,10 +22,12 @@
 | Default branch | main | Repository metadata and branch API | None observed. |
 | Branch protection | Enabled for main | Branch API reports protected=true | Detailed rule endpoint returned 403; review the GitHub UI after material changes. |
 | Required CI check | Validate repository documentation | Branch API reports this check under required status checks with enforcement for everyone | A required check is not proof that all quality domains are covered. |
-| Latest default-branch CI | Success on assessed revision | Actions run 47628548830 | This run predates the improvements proposed in the current change; verify the new PR run separately. |
+| Baseline default-branch CI | Success on baseline revision | Actions run 47628548830 | Superseded by the post-improvement evidence below. |
+| Improvement PR validation | Success | [Actions run 47995983555](https://github.com/behnamdv/ProjectManagement/actions/runs/47995983555) | All documentation validation, unit-test, and Python compilation steps passed. |
+| Post-merge default-branch CI | Success on merge revision | [Actions run 47996024987](https://github.com/behnamdv/ProjectManagement/actions/runs/47996024987) | Confirms the workflow passed on the merged revision. |
 | Code ownership | * assigned to @behnamdv | .github/CODEOWNERS | Code-owner review enforcement and team changes must be reviewed separately. |
 | Rulesets | None returned | Repository rulesets API returned an empty list | Branch protection is currently the primary reported branch control. |
-| Documentation validation | Workflow and Python validator exist | .github/workflows/docs-validation.yml; scripts/validate_docs.py | Prior validator checked required files and local link paths only; enhanced checks and tests are being added. |
+| Documentation validation | Enhanced validator and unit tests implemented | .github/workflows/docs-validation.yml; scripts/validate_docs.py; scripts/test_validate_docs.py | Validates required files, local paths, heading anchors, repository traversal, fenced code blocks, and unit-test behavior. External link availability and reference-style links are not checked. |
 | Private vulnerability reporting | Not verified | No setting evidence available | Owner should inspect repository Settings → Security and analysis and enable/configure an appropriate private reporting route if available. |
 | Secret scanning / Dependabot / CodeQL | Not assessed | No configuration evidence collected for this record | Assess applicability and availability; do not infer enabled or disabled status. |
 
@@ -43,7 +47,7 @@
 | High | Verify detailed main branch-protection settings and actual PR enforcement in GitHub UI | Repository owner | Open |
 | High | Verify private vulnerability reporting availability and configure a private disclosure route | Repository owner | Open |
 | Medium | Assess secret scanning, push protection, Dependabot alerts/updates, and CodeQL availability | Repository owner | Not assessed |
-| Medium | Run and review the enhanced documentation validator and its unit tests on a Pull Request | Maintainer | Pending this change |
+| Medium | Run and review the enhanced documentation validator and its unit tests on a Pull Request | Maintainer | Verified by PR #1 and post-merge CI |
 | Medium | Update this record after repository settings or required checks change | Maintainer | Ongoing |
 
 ## 5. Evidence update procedure

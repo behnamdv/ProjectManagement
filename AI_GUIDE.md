@@ -61,7 +61,7 @@ At the beginning of work in a repository:
 3. Distinguish **proposed**, **documented**, **implemented**, **verified**, **accepted by an authorized human**, and **operationally sustained** states. These states are not interchangeable.
 4. A configured workflow, completed checklist, passing test, or populated matrix proves only the specific fact it actually demonstrates. State scope, revision, environment, exclusions, and limitations.
 5. For important controls, verify both expected success and relevant failure/negative behavior. Confirm that required failures block the affected workflow where enforcement is intended.
-6. Score quality only from current evidence using the assessment method in [docs/QUALITY_ASSURANCE.md](docs/QUALITY_ASSURANCE.md). Do not assign high scores from intent, self-attestation, or averages that conceal critical failures.
+6. Score quality only from current evidence using the assessment method in [docs/QUALITY_ASSURANCE.md](docs/QUALITY_ASSURANCE.md) and, for this template repository, the evidence record in [docs/QUALITY_SCORECARD.md](docs/QUALITY_SCORECARD.md). Do not assign high scores from intent, self-attestation, or averages that conceal critical failures.
 7. Keep control status and evidence in the project's canonical matrix or evidence repository. Reassess after material changes, incidents, failed controls, or changes in risk and obligations.
 
 ## 3. Planning and communication
