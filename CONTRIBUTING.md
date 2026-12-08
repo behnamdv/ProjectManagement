@@ -71,3 +71,12 @@ AI coding agents must read [AGENTS.md](AGENTS.md), the complete [AI_GUIDE.md](AI
 - Keep README version references, `CHANGELOG.md`, and `docs/releases/` synchronized.
 - Use Semantic Versioning for the version number and a dated release name only as supplementary metadata.
 - Do not claim a Git tag or GitHub Release exists until it has been created and verified.
+
+
+## Versioning and releases
+
+- Read [the release and versioning policy](docs/RELEASING.md) before changing the current version or preparing a release.
+- Treat the root `VERSION` file as the single source of truth for the current template version.
+- Keep README version references, `CHANGELOG.md`, and `docs/releases/` synchronized.
+- Use Semantic Versioning for the version number and a dated release name only as supplementary metadata.
+- Do not claim a Git tag or GitHub Release exists until it has been created and verified.
