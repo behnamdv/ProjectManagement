@@ -26,6 +26,8 @@ A reusable, technology-agnostic project template for organizing project delivery
 
 ## Overview
 
+> Template note: bracketed values, example commands, and TBD sections are intentional placeholders. Replace them with verified project-specific information when creating a repository from this template. The development status below describes this template repository, not a project cloned from it.
+
 - **Status:** In development
 - **Owner:** [Name or team]
 - **Primary repository:** [GitHub repository URL]
