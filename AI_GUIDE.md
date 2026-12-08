@@ -508,7 +508,7 @@ This section governs assessment and communication of proposed changes. Section 1
 
 ### 15.14 Architecture Decision Records (ADRs)
 
-Use [docs/decisions/ADR_TEMPLATE.md](decisions/ADR_TEMPLATE.md) as the starting structure for new ADRs; tailor it to the project's context without omitting required decision authority, consequences, and verification.
+Use [docs/decisions/ADR_TEMPLATE.md](docs/decisions/ADR_TEMPLATE.md) as the starting structure for new ADRs; tailor it to the project's context without omitting required decision authority, consequences, and verification.
 
 1. Create an ADR for each material architectural decision that affects system structure, technology/platform selection, data ownership or boundaries, integration contracts, security posture, deployment/operations, or long-term maintainability. Use a lightweight decision log for decisions that do not warrant a full ADR.
 2. Store ADRs in a consistent, version-controlled location and use sequential or otherwise stable identifiers. Link each ADR to relevant requirements, issues, designs, and superseding decisions.
