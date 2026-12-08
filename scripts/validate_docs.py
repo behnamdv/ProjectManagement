@@ -120,6 +120,7 @@ def validate_links(files: list[Path], root: Path = ROOT) -> list[str]:
                     destination_text = destination_text.split()[0] if destination_text else ""
                 if label_text.strip() and destination_text:
                     references[label_text.strip().casefold()] = destination_text
+        for line_number, original_line in lines:
             line = INLINE_CODE.sub("", original_line)
             targets = [match.group(1) for match in LINK.finditer(line)]
             for match in REFERENCE_USE.finditer(line):
