@@ -39,7 +39,7 @@ The goal is simple: **less guesswork, clearer collaboration, traceable decisions
 | Area | What you get |
 |---|---|
 | AI-assisted software engineering | [AI_GUIDE.md](AI_GUIDE.md) defines project-wide engineering rules, onboarding expectations, safety boundaries, verification, and truthful reporting for AI-assisted work. |
-| AI agent onboarding | [AGENTS.md](AGENTS.md) gives coding agents a clear starting point and directs them to the canonical project instructions. |
+| AI agent onboarding | [AGENTS.md](AGENTS.md) defines mandatory first-contact discovery; [PROJECT_AI_RULES_TEMPLATE.md](docs/PROJECT_AI_RULES_TEMPLATE.md) structures the project-specific AI contract generated after owner interview. |
 | Project planning and setup | [PROJECT_SETUP.md](docs/PROJECT_SETUP.md) guides the creation and adaptation of a new project from this template. |
 | Technology selection | [STACK_BOOTSTRAP.md](docs/playbooks/STACK_BOOTSTRAP.md) helps discover needs and choose a suitable stack without prescribing a language or framework. |
 | Stack examples | [STACK_PROFILE_CATALOG.md](docs/playbooks/STACK_PROFILE_CATALOG.md) contains optional examples for different project types. |
@@ -55,10 +55,10 @@ The goal is simple: **less guesswork, clearer collaboration, traceable decisions
 1. **Create your own repository** with GitHub's [Use this template](https://github.com/behnamdv/ProjectManagement/generate) feature.
 2. **Clone your new repository** and read `AI_GUIDE.md`, `AGENTS.md`, and the relevant project documentation.
 3. **Describe your project:** its users, problem, goals, scope, constraints, acceptance criteria, and risk profile.
-4. **Choose your technology deliberately.** Use the stack discovery playbook; this template does not force a programming language, framework, database, cloud, or CI provider.
-5. **Adapt the documentation and controls** to your real project, owners, obligations, and delivery process.
-6. **Add and run the checks your stack needs:** formatting, static analysis, tests, security checks, build, and CI/CD as applicable.
-7. **Keep evidence current.** Record what was implemented, what was tested, what passed, what remains open, and who accepted material risks.
+5. **Choose your technology deliberately.** Use the stack discovery playbook; this template does not force a programming language, framework, database, cloud, or CI provider.
+6. **Adapt the documentation and controls** to your real project, owners, obligations, and delivery process.
+7. **Add and run the checks your stack needs:** formatting, static analysis, tests, security checks, build, and CI/CD as applicable.
+8. **Keep evidence current.** Record what was implemented, what was tested, what passed, what remains open, and who accepted material risks.
 
 For the guided setup, start with [docs/PROJECT_SETUP.md](docs/PROJECT_SETUP.md).
 
@@ -80,7 +80,7 @@ Templates and checklists are starting points, not proof that a control has been 
 ## Repository map
 
 - `AI_GUIDE.md` — project-wide AI and engineering rules
-- `AGENTS.md` — coding-agent entry point
+- `AGENTS.md` — mandatory AI onboarding and coding-agent entry point\n- `PROJECT_AI_RULES.md` — generated project-specific AI contract (created after owner discovery)\n- `docs/PROJECT_AI_RULES_TEMPLATE.md` — structure for that project-specific contract
 - `docs/PROJECT_SETUP.md` — new-project setup checklist
 - `docs/ENGINEERING_CONTROLS.md` — engineering control and evidence matrix
 - `docs/QUALITY_ASSURANCE.md` — quality and evidence assessment method
