@@ -19,7 +19,6 @@ REQUIRED_FILES = (
 FENCE = re.compile(r"^\s{0,3}(" + re.escape(chr(96)) + r"{3,}|~{3,})")
 HEADING = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
 LINK = re.compile(r"""!?\[[^\]]*\]\((<[^>]+>|(?:\.|[^)\s]|\([^)]*\))+)(?:\s+(?:"[^"]*"|'[^']*'))?\)""")
-REFERENCE_DEFINITION = re.compile(r"""^\s{0,3}\[([^\]]+)\]:\s*(?:<([^>]+)>|(\S+))""")
 REFERENCE_USE = re.compile(r"""!?\[[^\]]*\]\[([^\]]*)\]""")
 INLINE_CODE = re.compile(re.escape(chr(96)) + r"+[^" + re.escape(chr(96)) + r"]*" + re.escape(chr(96)) + r"+")
 
@@ -111,12 +110,16 @@ def validate_links(files: list[Path], root: Path = ROOT) -> list[str]:
         source_anchors: set[str] | None = None
         references: dict[str, str] = {}
         for _, original_line in lines:
-            definition = REFERENCE_DEFINITION.match(original_line)
-            if definition:
-                references[definition.group(1).strip().casefold()] = (
-                    definition.group(2) or definition.group(3)
-                ).strip()
-        for line_number, original_line in lines:
+            definition_line = original_line.strip()
+            if definition_line.startswith("[") and "]:" in definition_line:
+                label_text, destination_text = definition_line[1:].split("]:", 1)
+                destination_text = destination_text.strip()
+                if destination_text.startswith("<") and ">" in destination_text:
+                    destination_text = destination_text[1:destination_text.index(">")]
+                else:
+                    destination_text = destination_text.split()[0] if destination_text else ""
+                if label_text.strip() and destination_text:
+                    references[label_text.strip().casefold()] = destination_text
             line = INLINE_CODE.sub("", original_line)
             targets = [match.group(1) for match in LINK.finditer(line)]
             for match in REFERENCE_USE.finditer(line):
