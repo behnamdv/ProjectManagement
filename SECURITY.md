@@ -8,7 +8,7 @@ Until release/version support is defined, security fixes should target the curre
 
 Please do not disclose exploitable vulnerabilities in public Issues or discussions.
 
-Contact the repository owner through GitHub's private vulnerability reporting feature, if enabled, or another private channel agreed with the owner.
+Contact the repository owner through GitHub's private vulnerability reporting feature, if enabled, or another private channel agreed with the owner. The repository owner must verify that the private reporting feature is actually enabled and that the configured route is monitored. If it is unavailable, publish an appropriate private contact route before relying on this policy. Do not post exploit details, credentials, or personal data in public Issues or discussions.
 
 Include:
 

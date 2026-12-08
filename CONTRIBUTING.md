@@ -6,6 +6,7 @@ Thank you for contributing. This document defines the baseline workflow; project
 
 - Read [AI_GUIDE.md](AI_GUIDE.md).
 - Read the [README](README.md) and relevant architecture/setup documentation.
+- Read [the Quality Assurance standard](docs/QUALITY_ASSURANCE.md) and [the Policy Conflict Resolution Protocol](docs/POLICY_CONFLICT_RESOLUTION.md) when changing controls, instructions, or governance assets.
 - Check existing Issues and Pull Requests before starting duplicate work.
 - For substantial changes, agree on scope and acceptance criteria first.
 
@@ -50,6 +51,8 @@ The active [`.github/CODEOWNERS`](.github/CODEOWNERS) file assigns `@behnamdv` a
 ## Quality checks
 
 Use the commands documented by the project. Add the real lint, format, type-check, build, and test commands here when the stack is selected. Do not invent commands or report checks that were not run.
+
+For this technology-agnostic template, run `python3 scripts/validate_docs.py` and `python3 -m unittest discover -s scripts -p 'test_*.py' -v` when changing documentation structure or the validator. CI runs these checks on Pull Requests.
 
 ## Documentation
 

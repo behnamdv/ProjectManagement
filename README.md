@@ -26,6 +26,8 @@ A reusable, technology-agnostic project template for organizing project delivery
 
 ## Overview
 
+> Template note: bracketed values, example commands, and TBD sections are intentional placeholders. Replace them with verified project-specific information when creating a repository from this template. The development status below describes this template repository, not a project cloned from it.
+
 - **Status:** In development
 - **Owner:** [Name or team]
 - **Primary repository:** [GitHub repository URL]
@@ -76,9 +78,11 @@ This repository intentionally contains no mandatory language, framework, runtime
 
 Use [docs/ENGINEERING_CONTROLS.md](docs/ENGINEERING_CONTROLS.md) to establish a proportionate control profile and map requirements to implementation, ownership, verification, and evidence. It is a starter workbook, not a compliance certification.
 
+Use [docs/QUALITY_ASSURANCE.md](docs/QUALITY_ASSURANCE.md) for evidence-based quality assessment and [docs/POLICY_CONFLICT_RESOLUTION.md](docs/POLICY_CONFLICT_RESOLUTION.md) when instructions or policies conflict. The [ADR template](docs/decisions/ADR_TEMPLATE.md) standardizes material architecture decisions. [REPOSITORY_ASSURANCE.md](docs/REPOSITORY_ASSURANCE.md) records the current, limited evidence about this template repository's own controls.
+
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and [AI_GUIDE.md](AI_GUIDE.md) for AI engineering rules.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, [AI_GUIDE.md](AI_GUIDE.md) for AI engineering rules, and [docs/POLICY_CONFLICT_RESOLUTION.md](docs/POLICY_CONFLICT_RESOLUTION.md) for handling conflicting instructions.
 
 ## Testing
 
@@ -91,6 +95,10 @@ Document the deployment process, environments, and required approvals.
 ## Security
 
 Report security concerns privately. See [SECURITY.md](SECURITY.md).
+
+## Template customization
+
+This repository is a starting point. Before using it for another project, replace project-specific placeholders, assign the new repository's actual code owners, choose a license, tailor the control matrix, and verify repository security and branch-protection settings. Follow [docs/PROJECT_SETUP.md](docs/PROJECT_SETUP.md).
 
 ## License
 

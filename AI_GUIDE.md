@@ -53,6 +53,17 @@ At the beginning of work in a repository:
 9. Keep reusable selection procedures in the stack bootstrap playbook and domain examples in the stack profile catalog. Keep project-specific decisions and commands in the project's canonical architecture, setup, and contributing documents.
 
 
+
+### 2.3 Rule operationalization and assurance
+
+1. For every material rule, identify its applicability, scope, observable acceptance criteria, implementation/enforcement mechanism, accountable human owner, verification method, and durable evidence location.
+2. Keep the canonical requirement in one authoritative document. Link controls, playbooks, tests, and evidence to it rather than copying the full rule into competing sources.
+3. Distinguish **proposed**, **documented**, **implemented**, **verified**, **accepted by an authorized human**, and **operationally sustained** states. These states are not interchangeable.
+4. A configured workflow, completed checklist, passing test, or populated matrix proves only the specific fact it actually demonstrates. State scope, revision, environment, exclusions, and limitations.
+5. For important controls, verify both expected success and relevant failure/negative behavior. Confirm that required failures block the affected workflow where enforcement is intended.
+6. Score quality only from current evidence using the assessment method in [docs/QUALITY_ASSURANCE.md](docs/QUALITY_ASSURANCE.md). Do not assign high scores from intent, self-attestation, or averages that conceal critical failures.
+7. Keep control status and evidence in the project's canonical matrix or evidence repository. Reassess after material changes, incidents, failed controls, or changes in risk and obligations.
+
 ## 3. Planning and communication
 
 1. Understand the goal and acceptance criteria before implementation.
@@ -188,6 +199,16 @@ For every project, evaluate the following categories and implement all that are 
 6. Record evidence with enough context to reproduce or independently inspect the result: source revision, check/tool and version, date, environment, scope, outcome, and report/location as applicable. Protect evidence containing secrets, personal data, or sensitive operational details.
 7. Assign an owner and target date to material gaps. Escalate critical gaps before the affected work or release proceeds. Exceptions require authorized human approval, rationale, compensating controls, scope, expiry/review date, and an evidence trail; an AI agent cannot approve its own exception or accept residual risk.
 8. Never claim compliance, certification, or complete control coverage solely because a matrix is populated. State the assessed scope, exclusions, evidence quality, unresolved gaps, and limitations; obtain qualified review where legal or regulatory interpretation is required.
+
+
+### 6.6 Validation of governance and documentation assets
+
+1. Treat AI instructions, policies, templates, playbooks, validators, and CI workflows as maintained engineering assets that require review and tests.
+2. In this reusable template, run §python3 scripts/validate_docs.py§ and §python3 -m unittest discover -s scripts -p 'test_*.py' -v§ when changing documentation structure, local links, heading anchors, or the validator itself.
+3. Keep the validator's required-file list aligned with the template's canonical documents. When cloning or tailoring the template, update that list deliberately if canonical files are renamed, moved, or removed.
+4. Test validator behavior with positive and negative fixtures. A validator that only passes the current repository without tests is not sufficiently verified.
+5. Keep CI permissions least-privileged, pin third-party actions to verified immutable commit SHAs where practical, and test workflow changes on a Pull Request.
+6. Treat external-link availability checks as advisory unless their network, stability, and failure policy are deliberately designed; local structural validation must remain deterministic.
 
 ## 7. Git and GitHub workflow
 
@@ -325,6 +346,9 @@ Routine, reversible implementation details within an agreed task may proceed wit
 5. When a rule is project-specific rather than reusable, place it in project documentation or a clearly scoped instruction file instead of making the template unnecessarily restrictive.
 6. If the guide cannot be updated during a task, clearly record that the rule is pending and do not claim it has been persisted.
 
+
+For conflict classification, precedence, stop-work behavior, and exception records, follow [docs/POLICY_CONFLICT_RESOLUTION.md](docs/POLICY_CONFLICT_RESOLUTION.md). If a conflict affects a mandatory control or approval-gated action, pause that action and continue only safe independent work.
+
 ## 13. Required completion report
 
 At the end of a substantial task, provide a concise report containing:
@@ -334,6 +358,7 @@ At the end of a substantial task, provide a concise report containing:
 - Git branch and commit/PR status, if applicable.
 - Known limitations, unresolved questions, and follow-up work.
 - Whether this guide was updated.
+- Quality/assurance assessment by applicable domain when the task materially changes project controls; include scoring method, evidence references, confidence, exclusions, and critical gaps. Do not invent a numeric score when evidence is insufficient.
 
 ---
 
@@ -482,6 +507,8 @@ This section governs assessment and communication of proposed changes. Section 1
 7. If full traceability is disproportionate for a small change, use a concise issue/PR-to-test link and state any material coverage gap. Do not omit traceability for high-risk requirements.
 
 ### 15.14 Architecture Decision Records (ADRs)
+
+Use [docs/decisions/ADR_TEMPLATE.md](docs/decisions/ADR_TEMPLATE.md) as the starting structure for new ADRs; tailor it to the project's context without omitting required decision authority, consequences, and verification.
 
 1. Create an ADR for each material architectural decision that affects system structure, technology/platform selection, data ownership or boundaries, integration contracts, security posture, deployment/operations, or long-term maintainability. Use a lightweight decision log for decisions that do not warrant a full ADR.
 2. Store ADRs in a consistent, version-controlled location and use sequential or otherwise stable identifiers. Link each ADR to relevant requirements, issues, designs, and superseding decisions.

@@ -6,7 +6,7 @@
 
 Use this document to connect engineering expectations to implementation and observable evidence. Keep it lightweight for small projects and expand it when complexity, impact, contractual obligations, regulation, or safety risks justify it.
 
-The canonical engineering rules are in [AI_GUIDE.md](../AI_GUIDE.md). This matrix records how the current project applies and verifies relevant controls. Detailed procedures belong in their canonical documents, playbooks, CI configuration, test reports, runbooks, and decision records.
+The canonical engineering rules are in [AI_GUIDE.md](../AI_GUIDE.md). This matrix records how the current project applies and verifies relevant controls. Use the [Quality Assurance and Evidence Standard](QUALITY_ASSURANCE.md) for scoring and evidence quality, and the [Policy Conflict Resolution Protocol](POLICY_CONFLICT_RESOLUTION.md) for conflicts and exceptions. Detailed procedures belong in their canonical documents, playbooks, CI configuration, test reports, runbooks, and decision records.
 
 ## 2. Documentation and control layers
 
@@ -70,7 +70,7 @@ Replace examples and placeholders with project-specific records. Add rows for ma
 - **Not applicable:** a reasoned scope/risk explanation is recorded and approved where required.
 - **Exception approved:** an authorized human approved a bounded exception with rationale, compensating controls, owner, and review/expiry date.
 
-A configured scanner, workflow, policy, or document is not automatically a verified control. Record the scope and limitations of each verification.
+A configured scanner, workflow, policy, or document is not automatically a verified control. Record the scope and limitations of each verification. Use the [Quality Assurance and Evidence Standard](QUALITY_ASSURANCE.md) to assess evidence freshness, repeatability, failure behavior, and domain scores; never let an average conceal a critical failed control.
 
 ## 5. Verification evidence record
 

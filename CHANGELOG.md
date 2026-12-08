@@ -8,6 +8,19 @@ This project may follow the Keep a Changelog format. Dates use YYYY-MM-DD.
 
 ### Added
 
+- Evidence-based quality assurance, policy conflict resolution, repository assurance, and ADR template guidance.
+
+### Changed
+
+- Expanded documentation validation to check local paths, heading anchors, fenced code blocks, and required template artifacts; added validator unit tests and stronger CI gates.
+- Improved architecture and project setup guidance for technology-neutral reuse.
+
+### Security
+
+- Pinned the documentation workflow checkout action to a verified immutable release commit and clarified private vulnerability reporting readiness.
+
+### Added
+
 ### Changed
 
 ### Deprecated
