@@ -11,7 +11,7 @@ ProjectManagement 是一个可复用、技术栈无关的 GitHub 模板，适用
 
 - [English](README.md) · [فارسی](README.fa.md) · [Deutsch](README.de.md) · [Español](README.es.md)
 
-## 这个模板解决什么问题？
+## 强制 AI 项目入门流程\n\n**使用本模板的 AI 工作流程，必须连接能够读取仓库文件的 AI 助手或编码代理。** 开始实现前，代理必须阅读 AI_GUIDE.md 和相关文档，检查仓库，并向项目负责人了解项目目标、用户和所需功能。信息充分后，代理必须根据[项目专属 AI 规则模板](docs/PROJECT_AI_RULES_TEMPLATE.md)在仓库根目录创建完整的 PROJECT_AI_RULES.md。此后，每项实质性工作都必须同时遵循 AI_GUIDE.md 和 PROJECT_AI_RULES.md。本仓库无法从技术上强制外部 AI 服务连接或遵守规则；必须使用支持仓库指令的代理。\n\n## 这个模板解决什么问题？
 
 软件项目中的目标可能散落在聊天记录里，重要决策没有文档，任务责任不清晰，测试和质量证据不一致。AI 工具也可能在缺少项目背景的情况下修改代码。
 

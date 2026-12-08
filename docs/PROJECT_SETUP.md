@@ -10,7 +10,17 @@ Use this checklist after creating a new repository from this template and clonin
 - [ ] Clone the new repository locally.
 - [ ] Verify the working tree and remote URL.
 
-## 2. Define the project
+## 2. Mandatory AI onboarding and project discovery
+
+- [ ] Connect/configure an AI assistant or coding agent that can read repository instructions; this capability is required for the AI-guided workflow.
+- [ ] Ensure the agent reads AGENTS.md, the complete AI_GUIDE.md, README.md, CONTRIBUTING.md, docs/PROJECT_SETUP.md, and relevant documentation before substantive work.
+- [ ] If root PROJECT_AI_RULES.md is absent or incomplete, require the agent to interview the owner about the product, users, workflows, capabilities, scope, acceptance criteria, constraints, integrations, data, security/privacy, quality, operations, risks, and delivery expectations.
+- [ ] Do not begin substantive product implementation until discovery is sufficient.
+- [ ] Generate a populated root PROJECT_AI_RULES.md using [the project-specific AI rules template](PROJECT_AI_RULES_TEMPLATE.md); do not treat an empty template as project-specific.
+- [ ] Review the draft with the owner and record confirmed, proposed, and TBD decisions.
+- [ ] Require every AI agent to read and follow both AI_GUIDE.md and PROJECT_AI_RULES.md before substantive work.
+
+## 3. Define the project
 
 - [ ] Choose a clear project name and description.
 - [ ] Write the problem statement, goals, and non-goals.
@@ -18,7 +28,7 @@ Use this checklist after creating a new repository from this template and clonin
 - [ ] Define initial scope and acceptance criteria.
 - [ ] Identify constraints, risks, and external dependencies.
 
-## 3. Discover and select the technology stack
+## 4. Discover and select the technology stack
 
 - [ ] Follow the technology-neutral process in [the Stack Bootstrap Playbook](playbooks/STACK_BOOTSTRAP.md).
 - [ ] Review the [Stack Profile Catalog](playbooks/STACK_PROFILE_CATALOG.md) for relevant domain guidance; treat profiles as optional references, not preselected implementations.
@@ -29,7 +39,7 @@ Use this checklist after creating a new repository from this template and clonin
 - [ ] Add only the dependencies the project actually needs.
 - [ ] Activate only relevant stack-specific tools, examples, and CI checks; do not enable unrelated profile material.
 
-## 4. Configure the repository
+## 5. Configure the repository
 
 - [ ] Update `README.md` with real project information.
 - [ ] Update `CONTRIBUTING.md` with actual development commands.
@@ -44,7 +54,7 @@ Use this checklist after creating a new repository from this template and clonin
 - [ ] Configure Issue labels, milestones, and project board if useful.
 - [ ] Choose and add a license; do not assume one.
 
-## 5. Establish engineering quality
+## 6. Establish engineering quality
 
 - [ ] Define formatting and linting.
 - [ ] Define type checking or static analysis where applicable.
@@ -56,7 +66,7 @@ Use this checklist after creating a new repository from this template and clonin
 - [ ] Identify applicable API governance, software supply-chain, accessibility, architecture fitness, data governance, AI governance, and cost-management controls; record applicability or rationale for exclusion in the control matrix.
 - [ ] Review security, privacy, dependency, and secret-handling practices.
 
-## 6. First delivery
+## 7. First delivery
 
 - [ ] Create a small, end-to-end vertical slice.
 - [ ] Verify setup from a clean clone.
@@ -66,9 +76,9 @@ Use this checklist after creating a new repository from this template and clonin
 - [ ] Open a Pull Request and review the diff.
 - [ ] Update the README and changelog.
 
-## 7. Keep AI instructions current
+## 8. Keep AI instructions current
 
 - [ ] Ensure contributors and AI agents read `AGENTS.md` and `AI_GUIDE.md`.
 - [ ] Add permanent project-wide AI rules to `AI_GUIDE.md`.
-- [ ] Put project-specific technical decisions in the relevant documentation.
+- [ ] Put project-specific AI rules and requirements in the root PROJECT_AI_RULES.md; keep architecture details and technical decisions in their canonical documents and link them.
 - [ ] Review this checklist as the project evolves.

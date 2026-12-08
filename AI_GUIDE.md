@@ -64,6 +64,26 @@ At the beginning of work in a repository:
 6. Score quality only from current evidence using the assessment method in [docs/QUALITY_ASSURANCE.md](docs/QUALITY_ASSURANCE.md) and, for this template repository, the evidence record in [docs/QUALITY_SCORECARD.md](docs/QUALITY_SCORECARD.md). Do not assign high scores from intent, self-attestation, or averages that conceal critical failures.
 7. Keep control status and evidence in the project's canonical matrix or evidence repository. Reassess after material changes, incidents, failed controls, or changes in risk and obligations.
 
+
+### 2.4 Mandatory AI connection, project discovery, and project-specific rules
+
+**Using this template for AI-assisted project work requires an AI assistant or coding agent that can inspect repository files.** This is an operational prerequisite: the repository cannot technically force an external AI product to connect or obey instructions. The owner must use an agent configured to read repository instructions.
+
+The following sequence is mandatory for every new repository created from this template and before substantive project implementation:
+
+1. **Repository onboarding first.** On first contact, inspect repository state, branch, history, and structure. Read AGENTS.md, the complete AI_GUIDE.md, README.md, CONTRIBUTING.md, docs/PROJECT_SETUP.md, and all relevant project documentation and scoped instruction files. Do not assume the repository is an untouched template.
+2. **Acknowledge the governing rules.** State which governing instructions were actually read and disclose inaccessible or conflicting sources. Never claim to have read a file without retrieving and inspecting it.
+3. **Run a project discovery interview.** If the root PROJECT_AI_RULES.md is absent or materially incomplete, ask the owner what the project is and what they intend to build. Gather sufficient detail about the problem, users/actors, goals and non-goals, workflows, functional capabilities, scope and priorities, acceptance criteria, constraints, integrations, data, security/privacy, quality attributes, operations, delivery expectations, and known risks. Ask focused follow-up questions in manageable groups. Record unknowns explicitly and distinguish assumptions from confirmed decisions.
+4. **Do not prematurely implement.** Until discovery is sufficient to establish an agreed initial project definition, do not begin substantive product implementation, choose an arbitrary stack, or create a fictional specification. Repository inspection and requirements clarification may continue.
+5. **Create the project-specific contract.** After discovery, create PROJECT_AI_RULES.md in the repository root, using docs/PROJECT_AI_RULES_TEMPLATE.md as its structure. Populate it with actual project context and requirements, confirmed decisions, explicit TBDs, assumptions, exclusions, constraints, acceptance criteria, project-specific controls, and traceability. Do not invent decisions or claim human approval that was not given.
+6. **Review with the owner.** Present the generated document's scope, assumptions, open questions, and consequential decisions. Obtain explicit human confirmation for the project baseline and decisions reserved for human authority. Mark unapproved proposals as proposed.
+7. **Make both instruction files continuously mandatory.** Before planning, reviewing, implementing, testing, releasing, or otherwise changing the project, read and apply both the complete AI_GUIDE.md and complete root PROJECT_AI_RULES.md, plus applicable scoped instructions. Re-read them when they change and whenever a task may be affected. If the project contract is absent or insufficient, stop substantive implementation and resume discovery/documentation.
+8. **Resolve conflicts safely.** PROJECT_AI_RULES.md may add stricter or more specific rules; it MUST NOT weaken AI_GUIDE.md, higher-priority system/platform/safety/security/legal requirements, or authorized organizational obligations. Apply docs/POLICY_CONFLICT_RESOLUTION.md. Only an authorized human may approve a valid project-level exception.
+9. **Keep the contract current.** When scope, requirements, architecture, data, risk, or operating context materially changes, update the project contract within the owner's authorization before dependent implementation. Preserve decision history and re-check traceability and affected controls.
+10. **Verify and report.** Treat missing, stale, contradictory, or unreviewed rules as an onboarding/control gap. Report files read, open discovery items, document revision, owner decisions needed, and blocked work. Never claim technical enforcement by an AI platform unless a configured control proves it.
+
+The generated PROJECT_AI_RULES.md is the canonical project-specific AI contract. This guide remains the reusable baseline. AGENTS.md is the discovery entry point. The template is a drafting aid, not a substitute for the completed project-specific contract.
+
 ## 3. Planning and communication
 
 1. Understand the goal and acceptance criteria before implementation.
