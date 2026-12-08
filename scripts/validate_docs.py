@@ -18,9 +18,9 @@ REQUIRED_FILES = (
 )
 FENCE = re.compile(r"^\s{0,3}(" + re.escape(chr(96)) + r"{3,}|~{3,})")
 HEADING = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
-LINK = re.compile(r"""!?\\[[^\\]]*\\]\\((<[^>]+>|(?:\\\\.|[^)\\s]|\\([^)]*\\))+)(?:\\s+(?:"[^"]*"|'[^']*'))?\\)""")
-REFERENCE_DEFINITION = re.compile(r"""^\\s{0,3}\\[([^\\]]+)\\]:\\s*(?:<([^>]+)>|(\\S+))""")
-REFERENCE_USE = re.compile(r"""!?\\[[^\\]]*\\]\\[([^\\]]*)\\]""")
+LINK = re.compile(r"""!?\[[^\]]*\]\((<[^>]+>|(?:\.|[^)\s]|\([^)]*\))+)(?:\s+(?:"[^"]*"|'[^']*'))?\)""")
+REFERENCE_DEFINITION = re.compile(r"""^\s{0,3}\[([^\]]+)\]:\s*(?:<([^>]+)>|(\S+))""")
+REFERENCE_USE = re.compile(r"""!?\[[^\]]*\]\[([^\]]*)\]""")
 INLINE_CODE = re.compile(re.escape(chr(96)) + r"+[^" + re.escape(chr(96)) + r"]*" + re.escape(chr(96)) + r"+")
 
 
