@@ -4,7 +4,8 @@ Thank you for contributing. This document defines the baseline workflow; project
 
 ## Before you start
 
-- Read [AI_GUIDE.md](AI_GUIDE.md) and [AGENTS.md](AGENTS.md).\n- For instantiated projects, read the completed root PROJECT_AI_RULES.md before substantive work. If missing, follow mandatory discovery and generation in AGENTS.md and AI_GUIDE.md Section 2.4.
+- Read [AI_GUIDE.md](AI_GUIDE.md) and [AGENTS.md](AGENTS.md).
+- For instantiated projects, read the completed root PROJECT_AI_RULES.md before substantive work. If missing, follow mandatory discovery and generation in AGENTS.md and AI_GUIDE.md Section 2.4.
 - Read the [README](README.md) and relevant architecture/setup documentation.
 - Read [the Quality Assurance standard](docs/QUALITY_ASSURANCE.md) and [the Policy Conflict Resolution Protocol](docs/POLICY_CONFLICT_RESOLUTION.md) when changing controls, instructions, or governance assets.
 - Check existing Issues and Pull Requests before starting duplicate work.
