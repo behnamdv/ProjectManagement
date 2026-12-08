@@ -10,7 +10,7 @@ Ofrece a los equipos y agentes de programación con IA una forma compartida de p
 
 - [English](README.md) · [فارسی](README.fa.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md)
 
-## ¿Qué problema resuelve?
+## Incorporación obligatoria de IA\n\n**El flujo de trabajo asistido por IA requiere un asistente o agente de programación capaz de leer los archivos del repositorio.** Antes de implementar, el agente debe leer AI_GUIDE.md y la documentación pertinente, inspeccionar el repositorio y entrevistar al responsable sobre el proyecto y las funciones deseadas. Después debe crear en la raíz un PROJECT_AI_RULES.md completo, basado en la [plantilla de reglas específicas del proyecto](docs/PROJECT_AI_RULES_TEMPLATE.md). A partir de entonces, ambos documentos son obligatorios antes de cualquier trabajo sustancial. El repositorio no puede obligar técnicamente a un servicio externo de IA a conectarse u obedecer; el agente debe admitir instrucciones del repositorio.\n\n## ¿Qué problema resuelve?
 
 En muchos proyectos, los objetivos quedan repartidos entre conversaciones, las decisiones no se documentan, las responsabilidades no están claras y las pruebas o evidencias de calidad son inconsistentes. Las herramientas de IA también pueden modificar un proyecto sin suficiente contexto.
 
