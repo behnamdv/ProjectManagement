@@ -10,7 +10,17 @@ Use this checklist after creating a new repository from this template and clonin
 - [ ] Clone the new repository locally.
 - [ ] Verify the working tree and remote URL.
 
-## 2. Mandatory AI onboarding and project discovery\n\n- [ ] Connect/configure an AI assistant or coding agent that can read repository instructions; this capability is required for the AI-guided workflow.\n- [ ] Ensure the agent reads AGENTS.md, the complete AI_GUIDE.md, README.md, CONTRIBUTING.md, docs/PROJECT_SETUP.md, and relevant documentation before substantive work.\n- [ ] If root PROJECT_AI_RULES.md is absent or incomplete, require the agent to interview the owner about the product, users, workflows, capabilities, scope, acceptance criteria, constraints, integrations, data, security/privacy, quality, operations, risks, and delivery expectations.\n- [ ] Do not begin substantive product implementation until discovery is sufficient.\n- [ ] Generate a populated root PROJECT_AI_RULES.md using [the project-specific AI rules template](PROJECT_AI_RULES_TEMPLATE.md); do not treat an empty template as project-specific.\n- [ ] Review the draft with the owner and record confirmed, proposed, and TBD decisions.\n- [ ] Require every AI agent to read and follow both AI_GUIDE.md and PROJECT_AI_RULES.md before substantive work.\n\n## 3. Define the project
+## 2. Mandatory AI onboarding and project discovery
+
+- [ ] Connect/configure an AI assistant or coding agent that can read repository instructions; this capability is required for the AI-guided workflow.
+- [ ] Ensure the agent reads AGENTS.md, the complete AI_GUIDE.md, README.md, CONTRIBUTING.md, docs/PROJECT_SETUP.md, and relevant documentation before substantive work.
+- [ ] If root PROJECT_AI_RULES.md is absent or incomplete, require the agent to interview the owner about the product, users, workflows, capabilities, scope, acceptance criteria, constraints, integrations, data, security/privacy, quality, operations, risks, and delivery expectations.
+- [ ] Do not begin substantive product implementation until discovery is sufficient.
+- [ ] Generate a populated root PROJECT_AI_RULES.md using [the project-specific AI rules template](PROJECT_AI_RULES_TEMPLATE.md); do not treat an empty template as project-specific.
+- [ ] Review the draft with the owner and record confirmed, proposed, and TBD decisions.
+- [ ] Require every AI agent to read and follow both AI_GUIDE.md and PROJECT_AI_RULES.md before substantive work.
+
+## 3. Define the project
 
 - [ ] Choose a clear project name and description.
 - [ ] Write the problem statement, goals, and non-goals.
