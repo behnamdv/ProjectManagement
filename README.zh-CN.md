@@ -1,5 +1,7 @@
 # ProjectManagement — 软件项目管理与软件工程 GitHub 模板
 
+> **Template version: 1.0.0** · **Release: December 2026** · [Release notes](docs/releases/v1.0.0.md)
+
 **让下一个软件项目从清晰计划开始，而不是从零散任务和找不到的决策开始。**  
 ProjectManagement 是一个可复用、技术栈无关的 GitHub 模板，适用于软件项目管理、软件工程、项目规划与交付、质量保证、安全实践、技术文档以及 AI 辅助软件开发。
 

@@ -62,3 +62,21 @@ Update documentation when behavior, setup, configuration, architecture, APIs, or
 ## AI-assisted contributions
 
 AI coding agents must read [AGENTS.md](AGENTS.md), the complete [AI_GUIDE.md](AI_GUIDE.md), and the completed root PROJECT_AI_RULES.md before making changes. If the project contract is missing or incomplete, complete owner discovery and create/review it before substantive implementation.
+
+
+## Versioning and releases
+
+- Read [the release and versioning policy](docs/RELEASING.md) before changing the current version or preparing a release.
+- Treat the root `VERSION` file as the single source of truth for the current template version.
+- Keep README version references, `CHANGELOG.md`, and `docs/releases/` synchronized.
+- Use Semantic Versioning for the version number and a dated release name only as supplementary metadata.
+- Do not claim a Git tag or GitHub Release exists until it has been created and verified.
+
+
+## Versioning and releases
+
+- Read [the release and versioning policy](docs/RELEASING.md) before changing the current version or preparing a release.
+- Treat the root `VERSION` file as the single source of truth for the current template version.
+- Keep README version references, `CHANGELOG.md`, and `docs/releases/` synchronized.
+- Use Semantic Versioning for the version number and a dated release name only as supplementary metadata.
+- Do not claim a Git tag or GitHub Release exists until it has been created and verified.

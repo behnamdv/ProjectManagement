@@ -1,5 +1,9 @@
 # ProjectManagement — Plantilla de GitHub para gestión de proyectos de software e ingeniería
 
+> **Template version: 1.0.0** · **Release: December 2026** · [Release notes](docs/releases/v1.0.0.md)
+
+> **Template version: 1.0.0** · **Release: December 2026** · [Release notes](docs/releases/v1.0.0.md)
+
 **Empieza tu próximo proyecto de software con un plan claro, no con tareas dispersas y decisiones perdidas.** ProjectManagement es una plantilla reutilizable e independiente de la tecnología para gestión de proyectos de software, ingeniería de software, planificación y entrega, aseguramiento de calidad, prácticas de seguridad, documentación técnica y desarrollo asistido por IA.
 
 Ofrece a los equipos y agentes de programación con IA una forma compartida de planificar el trabajo, registrar decisiones, gestionar riesgos y comprobar los resultados con evidencias.

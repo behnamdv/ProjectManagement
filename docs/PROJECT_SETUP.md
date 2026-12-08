@@ -76,7 +76,15 @@ Use this checklist after creating a new repository from this template and clonin
 - [ ] Open a Pull Request and review the diff.
 - [ ] Update the README and changelog.
 
-## 8. Keep AI instructions current
+## 8. Establish version and release governance
+
+- [ ] Read [the release and versioning policy](RELEASING.md).
+- [ ] Treat the root `VERSION` file as the current template version; do not confuse it with the version of a product created from this template.
+- [ ] Maintain a changelog and dated release notes for material template releases.
+- [ ] Use Semantic Versioning consistently and document breaking changes and migration guidance.
+- [ ] Verify release CI evidence and the existence of Git tags/GitHub Releases separately; do not infer publication from a version string in a file.
+
+## 9. Keep AI instructions current
 
 - [ ] Ensure contributors and AI agents read `AGENTS.md` and `AI_GUIDE.md`.
 - [ ] Add permanent project-wide AI rules to `AI_GUIDE.md`.

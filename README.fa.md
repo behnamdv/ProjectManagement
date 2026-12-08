@@ -1,5 +1,9 @@
 # ProjectManagement — قالب مدیریت پروژه و مهندسی نرم‌افزار
 
+> **Template version: 1.0.0** · **Release: December 2026** · [Release notes](docs/releases/v1.0.0.md)
+
+> **Template version: 1.0.0** · **Release: December 2026** · [Release notes](docs/releases/v1.0.0.md)
+
 **پروژه نرم‌افزاری بعدی‌تان را با برنامه روشن شروع کنید، نه با وظایف پراکنده و تصمیم‌های فراموش‌شده.**  
 ProjectManagement یک قالب رایگان و قابل‌استفاده مجدد GitHub برای مدیریت پروژه نرم‌افزاری، مهندسی نرم‌افزار، برنامه‌ریزی و تحویل محصول، تضمین کیفیت، امنیت، مستندسازی فنی و توسعه با کمک هوش مصنوعی است.
 

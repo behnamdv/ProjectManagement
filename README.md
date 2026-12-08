@@ -1,5 +1,9 @@
 # ProjectManagement — Open-Source Software Project Management & Engineering Template
 
+> **Template version: 1.0.0** · **Release: December 2026** · [Release notes](docs/releases/v1.0.0.md)
+
+> **Template version: 1.0.0** · **Release: December 2026** · [Release notes](docs/releases/v1.0.0.md)
+
 **Start your next software project with clarity—not scattered notes, unclear ownership, or guesswork.** ProjectManagement is a reusable, technology-agnostic GitHub template for software project management, software engineering, project planning, delivery governance, quality assurance, security practices, technical documentation, and AI-assisted development.
 
 Use it to give people and AI coding agents a shared, practical way to plan work, record decisions, manage risks, verify changes, and explain what is actually complete.
