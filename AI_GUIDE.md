@@ -826,6 +826,17 @@ The default expectation is to use modern, actively maintained, production-ready 
 12. If current version information cannot be verified, state that limitation and do not invent a version number or claim that a release is current.
 13. Re-check current official sources at decision time; never rely on the AI model's training cutoff or memory as proof that a version, API, framework, or recommended practice is still current.
 
+### 18.3 Repository versioning and release management
+
+1. Maintain one authoritative current version in the root `VERSION` file using Semantic Versioning (MAJOR.MINOR.PATCH). Keep README version references, release notes, and changelog entries consistent with it.
+2. Use a dated release name as supplementary human-readable metadata, not as a replacement for the semantic version. Use an unambiguous date such as `December 2026` and record the actual release date in ISO format.
+3. For every published version, maintain a release note under `docs/releases/` and a corresponding entry in `CHANGELOG.md`. Explain scope, notable additions/changes/fixes, compatibility or migration implications, verification evidence, and known limitations.
+4. Follow Semantic Versioning deliberately: increment MAJOR for incompatible changes to documented contracts or template structure; MINOR for backward-compatible capabilities or guidance; PATCH for backward-compatible fixes. A template release may require migration guidance even when no runtime code exists.
+5. Do not label a release stable, supported, production-ready, or complete solely because documentation CI passes. Assess release scope, required artifacts, links, instructions, compatibility, and verification evidence; state exclusions and unverified areas.
+6. Create an immutable Git tag and corresponding GitHub Release for each official release where repository permissions and tooling allow. Never move or reuse a published version tag. If release/tag creation is unavailable, state that limitation and do not claim an official GitHub Release exists.
+7. Keep `Unreleased` changes separate from published release entries. Before publishing, move only verified changes into the release section and retain a clean `Unreleased` heading for subsequent work.
+8. When instantiating this template into a separate project, the owner may establish an independent versioning policy; do not assume the template's version is the generated product's version.
+
 ## 19. Harness engineering
 
 Harness engineering means deliberately designing the environment, instructions, tools, permissions, feedback loops, and evaluation mechanisms that allow AI agents and automated engineering workflows to work safely, predictably, and verifiably. Apply it proportionately; do not add infrastructure or process without a demonstrated benefit.
