@@ -24,11 +24,7 @@ Use this checklist after creating a new repository from this template and clonin
 - [ ] Review the [Stack Profile Catalog](playbooks/STACK_PROFILE_CATALOG.md) for relevant domain guidance; treat profiles as optional references, not preselected implementations.
 - [ ] Record requirements, constraints, evaluation criteria, alternatives, risks, and the rationale for the selected approach.
 - [ ] Select only the technology layers the project actually needs; explicitly record categories that are not applicable.
-
-- [ ] Select language, runtime, framework, and package manager only where the project needs them.
-- [ ] Select storage/database technologies if needed.
-- [ ] Define supported versions.
-- [ ] Record the decisions in `docs/ARCHITECTURE.md`.
+- [ ] Define supported versions and record technology decisions in `docs/ARCHITECTURE.md`.
 - [ ] Add stack-specific ignore rules and verified setup commands; validate setup from a clean checkout.
 - [ ] Add only the dependencies the project actually needs.
 - [ ] Activate only relevant stack-specific tools, examples, and CI checks; do not enable unrelated profile material.
