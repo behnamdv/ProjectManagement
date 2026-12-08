@@ -78,7 +78,7 @@ This repository intentionally contains no mandatory language, framework, runtime
 
 Use [docs/ENGINEERING_CONTROLS.md](docs/ENGINEERING_CONTROLS.md) to establish a proportionate control profile and map requirements to implementation, ownership, verification, and evidence. It is a starter workbook, not a compliance certification.
 
-Use [docs/QUALITY_ASSURANCE.md](docs/QUALITY_ASSURANCE.md) for evidence-based quality assessment and [docs/POLICY_CONFLICT_RESOLUTION.md](docs/POLICY_CONFLICT_RESOLUTION.md) when instructions or policies conflict. The [ADR template](docs/decisions/ADR_TEMPLATE.md) standardizes material architecture decisions. [REPOSITORY_ASSURANCE.md](docs/REPOSITORY_ASSURANCE.md) records the current, limited evidence about this template repository's own controls.
+Use [docs/QUALITY_ASSURANCE.md](docs/QUALITY_ASSURANCE.md) for evidence-based quality assessment, [docs/QUALITY_SCORECARD.md](docs/QUALITY_SCORECARD.md) for this template's assessed quality and open evidence gaps, and [docs/POLICY_CONFLICT_RESOLUTION.md](docs/POLICY_CONFLICT_RESOLUTION.md) when instructions or policies conflict. The [ADR template](docs/decisions/ADR_TEMPLATE.md) standardizes material architecture decisions. [REPOSITORY_ASSURANCE.md](docs/REPOSITORY_ASSURANCE.md) records the current, limited evidence about this template repository's own controls.
 
 ## Development
 
